@@ -19,7 +19,7 @@ public class Accueil extends HttpServlet {
 		
 		if (u == null) {
 			request.setAttribute("erreur", false);
-			request.getRequestDispatcher("WEB-INF/Accueil.jsp").forward(request, response);
+			request.getRequestDispatcher("Accueil.jsp").forward(request, response);
 		}
 		else {
 			response.sendRedirect("ListeDocuments");
@@ -38,7 +38,7 @@ public class Accueil extends HttpServlet {
 		boolean userValid = Utilisateur.authentifier(nom, prenom, pseudo, email, mdp);
 		if(!userValid) {
 			request.setAttribute("erreur", true);
-			request.getRequestDispatcher("WEB-INF/Accueil.jsp").forward(request, response);			
+			request.getRequestDispatcher("Accueil.jsp").forward(request, response);
 		}
 		else {
 			Utilisateur u = new Utilisateur(nom, prenom, pseudo, email, mdp);

@@ -23,7 +23,8 @@ public class ListeDocuments extends HttpServlet {
 		if(u != null) {
 			RequestDispatcher rd = request.getRequestDispatcher("ListeDocuments.jsp");
 			rd.forward(request, response);
-		}else {
+		}
+		else {
 			response.sendRedirect("/Accueil");
 		}
 	}

@@ -1,7 +1,6 @@
 package com.example.projetweb;
 
 import java.io.IOException;
-import jakarta.servlet.RequestDispatcher;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
@@ -14,6 +13,7 @@ public class Accueil extends HttpServlet {
 	private static final long serialVersionUID = 1L;
 	
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		request.setAttribute("contextPath", request.getContextPath());
 		HttpSession session = request.getSession();
 		Utilisateur u = (Utilisateur) session.getAttribute("utilisateur");
 		
@@ -22,7 +22,7 @@ public class Accueil extends HttpServlet {
 			request.getRequestDispatcher("Accueil.jsp").forward(request, response);
 		}
 		else {
-			response.sendRedirect("ListeDocuments");
+			response.sendRedirect(request.getContextPath() + "/ListeDocuments");
 		}		
 	}
 	
@@ -46,7 +46,7 @@ public class Accueil extends HttpServlet {
 			
 			session.setAttribute("erreur", false);
 			session.setAttribute("utilisateur", u); 
-			response.sendRedirect("ListeDocuments");
+			response.sendRedirect(request.getContextPath() + "/ListeDocuments");
 		}
 	}
 }

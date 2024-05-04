@@ -1,6 +1,8 @@
 package com.example.projetweb;
 
 import java.io.IOException;
+import java.sql.SQLException;
+
 import jakarta.servlet.RequestDispatcher;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServlet;
@@ -9,13 +11,25 @@ import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import jakarta.servlet.annotation.WebServlet;
 
-@WebServlet("/Accueil")
+// URL : http://localhost:8080/projetWeb/Accueil
+@WebServlet("")
 public class Accueil extends HttpServlet {
 	private static final long serialVersionUID = 1L;
 	
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		System.out.println("OK Bonne URL");
+		
 		HttpSession session = request.getSession();
 		Utilisateur u = (Utilisateur) session.getAttribute("utilisateur");
+		
+		ParamBD p = new ParamBD();
+		try {
+			System.out.println("Avant appel BDD");
+			p.init(getServletContext());
+			System.out.println("Après appel BDD");
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
 		
 		if (u == null) {
 			request.setAttribute("erreur", false);

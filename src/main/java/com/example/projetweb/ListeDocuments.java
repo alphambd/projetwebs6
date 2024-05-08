@@ -21,10 +21,11 @@ public class ListeDocuments extends HttpServlet {
 		HttpSession session = request.getSession();
 		Utilisateur u = (Utilisateur) session.getAttribute("utilisateur");
 		if(u != null) {
-			RequestDispatcher rd = request.getRequestDispatcher("WEB-INF/ListeDocuments.jsp");
+			RequestDispatcher rd = request.getRequestDispatcher("ListeDocuments.jsp");
 			rd.forward(request, response);
-		}else {
-			response.sendRedirect("/Accueil");
+		}
+		else {
+			response.sendRedirect("Accueil");
 		}
 	}
 

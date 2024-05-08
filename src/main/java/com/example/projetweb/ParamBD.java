@@ -41,4 +41,3 @@ public class ParamBD {
 		connexion.close();
 	}
 }
-

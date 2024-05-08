@@ -4,7 +4,6 @@ import java.io.IOException;
 import java.sql.SQLException;
 
 import jakarta.servlet.annotation.WebServlet;
-import jakarta.servlet.RequestDispatcher;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
@@ -33,7 +32,7 @@ public class Accueil extends HttpServlet {
 		
 		if (u == null) {
 			request.setAttribute("erreur", false);
-			request.getRequestDispatcher("WEB-INF/Accueil.jsp").forward(request, response);
+			request.getRequestDispatcher("Accueil.jsp").forward(request, response);
 		}
 		else {
 			response.sendRedirect(request.getContextPath() + "/ListeDocuments");
@@ -52,7 +51,7 @@ public class Accueil extends HttpServlet {
 		boolean userValid = Utilisateur.authentifier(nom, prenom, pseudo, email, mdp);
 		if(!userValid) {
 			request.setAttribute("erreur", true);
-			request.getRequestDispatcher("WEB-INF/Accueil.jsp").forward(request, response);
+			request.getRequestDispatcher("Accueil.jsp").forward(request, response);
 		}
 		else {
 			Utilisateur u = new Utilisateur(nom, prenom, pseudo, email, mdp);

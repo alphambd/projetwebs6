@@ -8,11 +8,11 @@ import java.sql.Statement;
 import jakarta.servlet.ServletContext;
 
 public class ParamBD {
-	protected String bdUrl;
-	protected String bdLogin;
-	protected String bdPassword;
+	protected static String bdUrl;
+	protected static String bdLogin;
+	protected static String bdPassword;
 	
-	public void init(ServletContext context) throws SQLException {
+	public static void init(ServletContext context) {
 		try {
 			Class.forName(context.getInitParameter("JDBC_DRIVER"));
 			bdUrl = context.getInitParameter("JDBC_URL");
@@ -21,9 +21,9 @@ public class ParamBD {
 		} catch (ClassNotFoundException e) {
 			e.printStackTrace();
 		}
-		testRentreeDonnees();
+		//testRentreeDonnees();
 	}
-	
+	/*
 	public Connection connecterBDD() throws SQLException {
 		Connection connexion = DriverManager.getConnection(bdUrl, bdLogin, bdPassword);
 		return connexion;
@@ -39,7 +39,7 @@ public class ParamBD {
 		System.out.println(i); // affiche 3 si tout va bien
 		st.close();
 		connexion.close();
-	}
+	}*/
 }
 
 

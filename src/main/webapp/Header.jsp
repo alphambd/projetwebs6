@@ -12,8 +12,10 @@
     </div>
     <div class="d-flex justify-content-between w-100 ">
         <div class="d-flex align-self-center">
+            <% if (u != null) { %>
             <a class="navbar-link px-2 color-secondary" href="ListeDocuments">Liste de Documents</a>
             <a class="navbar-link px-2 color-secondary" href="AjouterDocument">Accorder des droits</a>
+            <% } %>
         </div>
         <div class="d-flex align-self-center">
             <% if (u == null) { %>

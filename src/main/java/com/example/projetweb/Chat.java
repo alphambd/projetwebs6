@@ -11,6 +11,11 @@ public class Chat {
 	public Chat() {
 		this.listeMessages = new HashMap<>();
 	}
+	
+	public Chat(int id_doc) {
+		this.id_document = id_doc;
+		this.listeMessages = new HashMap<>();
+	}
 
 	public int getId() {
 		return id;

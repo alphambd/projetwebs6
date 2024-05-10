@@ -14,10 +14,12 @@
   </context-param>
   <context-param>
 	<param-name>JDBC_LOGIN</param-name>
-	<param-value>webuser</param-value>
+	<!-- <param-value>webuser</param-value> -->
+	<param-value>javaee</param-value>
   </context-param>
   <context-param>
 	<param-name>JDBC_PASSWORD</param-name>
-	<param-value>multipass</param-value>
-  </context-param>
+	<!-- <param-value>multipass</param-value> -->
+	<param-value>Jav-99590446622</param-value>
+  </context-param> 
 </web-app>

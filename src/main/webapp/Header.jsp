@@ -9,7 +9,7 @@
 %>
 <nav class="navbar navbar-expand-lg bg-white height-header ">
     <div>
-        <a class="navbar-brand" href="">
+        <a class="navbar-brand" href="Accueil">
             <img src="images/logo.png" alt="Logo">
         </a>
     </div>
@@ -19,12 +19,12 @@
             <h2>
                 <a class="navbar-link px-4 color-secondary" href="ListeDocuments">Liste de Documents</a></h2>
             <h2>
-                <a class="navbar-link px-4 color-secondary" href="AjouterDocument">Accorder des droits</a></h2>
+                <a class="navbar-link px-4 color-secondary" href="AjouterDocument">Accorder des Droits</a></h2>
             <% } %>
         </div>
         <div class="d-flex align-self-center">
             <% if (u == null) { %>
-            <a class="px-2 py-1" href="Accueil">
+            <a class="px-2 py-1" href="Connexion">
                 <button class="button bg-primary border-0">Se connecter</button>
             </a>
             <a class="px-2 py-1" href="Inscription">

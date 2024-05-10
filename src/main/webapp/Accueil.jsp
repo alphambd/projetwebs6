@@ -1,56 +1,45 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
-         pageEncoding="UTF-8"%>
+         pageEncoding="UTF-8" %>
+<%@ page import="com.example.projetweb.Utilisateur" %>
+<link rel="stylesheet" type="text/css" href="style/accueil.css">
 <%@ include file="Base.jsp" %>
 
 <%
-    request.setAttribute("titre", "Accueil");
-    //boolean erreur = (boolean) request.getAttribute("erreur");
-    boolean erreur = (request.getAttribute("erreur") != null) ? (boolean) request.getAttribute("erreur") : false;
+    Utilisateur u = (Utilisateur) session.getAttribute("utilisateur");
 %>
-<div class="columns is-centered mt-4 mr-4 ml-4">
 
-    <div class="column is-half">
-        <div class="block">
-            <%
-                if (erreur) {
-            %>
-            <article class="message is-danger">
-                <div class="message-header">
-                    <p>Erreur</p>
-                </div>
-                <div class="message-body">
-                    <p> ${ errMessage } </p>
-                </div>
-            </article>
-            <%
-                }
-            %>
-            <form class="box" method="post" action="">
-                <div class="field">
-                    <label for="email" class="label">email</label>
-                    <div class="control">
-                        <%
-                            if (erreur) {
-                        %>
-                        <input id="email" class="input" type="text" name="email"
-                               value="<%= request.getParameter("email") %>">
-                        <%
-                        } else {
-                        %>
-                        <input id="email" class="input" type="text" name="email">
-                        <%
-                            }
-                        %>
-                    </div>
-                </div>
-                <div class="field">
-                    <label for="mdp" class="label">mot de passe</label>
-                    <div class="control">
-                        <input id="mdp" class="input" type="password" name="mdp" placeholder="********">
-                    </div>
-                </div>
-                <button class="button is-primary">Se connecter</button>
-            </form>
-        </div>
+<div class="container encart bg-white ">
+    <% if (u == null) { %>
+
+    <div class="color-secondary h-75 text-center align-content-center">
+        <br>
+        <span class="fs-65">Afin d'accéder aux</span>
+        <br>
+        <span class="fs-55">Fonctionnalités d'EditANE</span>
+        <br>
+        <br>
+        <span class="fs-45">Veuillez vous connecter ou vous inscrire</span>
     </div>
+    <div class="d-flex justify-content-around">
+        <a class="px-2 py-1" href="Connexion">
+            <button class="button2 bg-primary border-0">Se connecter</button>
+        </a>
+        <a class="px-2 py-1" href="Inscription">
+            <button class="button2 bg-primary border-0">S'inscrire</button>
+        </a>
+    </div>
+    <% } else { %>
+    <div class="color-secondary h-75 text-center align-content-center">
+        <span class="fs-55">Merci de vous être connecté</span>
+    </div>
+    <div class="d-flex justify-content-around">
+        <a class="px-2 py-1" href="ListeDocuments">
+            <button class="button3 bg-primary border-0">Liste de Documents</button>
+        </a>
+        <a class="px-2 py-1" href="AjouterDocument">
+            <button class="button3 bg-primary border-0">Accorder des Droits</button>
+        </a>
+    </div>
+    <% } %>
+
 </div>

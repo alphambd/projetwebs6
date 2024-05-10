@@ -26,7 +26,7 @@ public class Inscription extends HttpServlet {
 		}
 		// s'il est déjà inscrit ? rediriger vers Accueil
 		else {
-			response.sendRedirect(request.getContextPath() + "/ListeDocuments");
+			response.sendRedirect(request.getContextPath() + "/Accueil");
 		}		
 	}
 	
@@ -55,7 +55,7 @@ public class Inscription extends HttpServlet {
 			
 			session.setAttribute("erreur", false);
 			session.setAttribute("utilisateur", u); 
-			response.sendRedirect(request.getContextPath() + "/ListeDocuments");
+			response.sendRedirect(request.getContextPath() + "/Accueil");
 		}
 	}
 }

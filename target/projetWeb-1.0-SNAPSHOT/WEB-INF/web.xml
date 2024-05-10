@@ -25,4 +25,7 @@
         <servlet-name>default</servlet-name>
         <url-pattern>*.css</url-pattern>
     </servlet-mapping>
+    <listener>
+        <listener-class>com.example.projetweb.FontLoader</listener-class>
+    </listener>
 </web-app>

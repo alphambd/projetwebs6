@@ -4,6 +4,7 @@
 	--color-white: #fff;
 	--color-black: #000;
 	--color-grey: #777e90;
+	--color-grey-2: #303030;
 	--color-danger: #e84d51;
 }
 
@@ -14,6 +15,9 @@
 .color-primary{
 	color: var(--color-primary) !important;
 
+}
+.border-color-primary{
+	border-color: var(--color-primary) !important;
 }
 
 .bg-secondary{
@@ -47,6 +51,14 @@
 
 .color-grey{
 	color: var(--color-grey) !important;
+
+}
+.bg-grey-2{
+	background-color: var(--color-grey-2) !important;
+}
+
+.color-grey-2{
+	color: var(--color-grey-2) !important;
 
 }
 

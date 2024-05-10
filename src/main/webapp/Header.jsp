@@ -5,9 +5,11 @@
     Utilisateur u = (Utilisateur) session.getAttribute("utilisateur");
 %>
 <nav class="navbar navbar-expand-lg bg-white height-header ">
-    <h1 class="title pl-3 pr-5">
-        <a class="navbar-brand" href="">EditAne</a>
-    </h1>
+    <div>
+        <a class="navbar-brand" href="">
+            <img src="images/logo.png" alt="Logo">
+        </a>
+    </div>
     <div class="d-flex justify-content-between w-100 ">
         <div class="d-flex align-self-center">
             <a class="navbar-link px-2 color-secondary" href="ListeDocuments">Liste de Documents</a>

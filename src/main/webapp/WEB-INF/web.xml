@@ -24,8 +24,8 @@
     <servlet-mapping>
         <servlet-name>default</servlet-name>
         <url-pattern>*.css</url-pattern>
+        <url-pattern>*.js</url-pattern>
+        <url-pattern>*.ttf</url-pattern>
+        <url-pattern>*.png</url-pattern>
     </servlet-mapping>
-    <listener>
-        <listener-class>com.example.projetweb.FontLoader</listener-class>
-    </listener>
 </web-app>

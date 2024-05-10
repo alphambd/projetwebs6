@@ -7,6 +7,7 @@
     boolean erreur = (request.getAttribute("erreur") != null) ? (boolean) request.getAttribute("erreur") : false;
 %>
 <div class="columns is-centered mt-4 mr-4 ml-4">
+
     <div class="column is-half">
         <div class="block">
             <%

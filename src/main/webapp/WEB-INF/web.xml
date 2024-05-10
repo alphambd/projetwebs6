@@ -1,23 +1,28 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <web-app xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://xmlns.jcp.org/xml/ns/javaee" xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-app_4_0.xsd" version="4.0">
-  <display-name>Projet_Web_S2</display-name>
-  <welcome-file-list>
-    <welcome-file></welcome-file>
-  </welcome-file-list>
-  <context-param>
-	<param-name>JDBC_DRIVER</param-name>
-	<param-value>com.mysql.cj.jdbc.Driver</param-value>
-  </context-param>
-  <context-param>
-	<param-name>JDBC_URL</param-name>
-	<param-value>jdbc:mysql://localhost:3306/SiteWeb</param-value>
-  </context-param>
-  <context-param>
-	<param-name>JDBC_LOGIN</param-name>
-	<param-value>webuser</param-value>
-  </context-param>
-  <context-param>
-	<param-name>JDBC_PASSWORD</param-name>
-	<param-value>multipass</param-value>
-  </context-param> 
+    <display-name>Projet_Web_S2</display-name>
+    <welcome-file-list>
+        <welcome-file></welcome-file>
+    </welcome-file-list>
+    <context-param>
+        <param-name>JDBC_DRIVER</param-name>
+        <param-value>com.mysql.cj.jdbc.Driver</param-value>
+    </context-param>
+    <context-param>
+        <param-name>JDBC_URL</param-name>
+        <param-value>jdbc:mysql://localhost:3306/SiteWeb</param-value>
+    </context-param>
+    <context-param>
+        <param-name>JDBC_LOGIN</param-name>
+        <param-value>webuser</param-value>
+    </context-param>
+    <context-param>
+        <param-name>JDBC_PASSWORD</param-name>
+        <param-value>multipass</param-value>
+    </context-param>
+    <!-- Servlet mapping for default servlet to handle static resources -->
+    <servlet-mapping>
+        <servlet-name>default</servlet-name>
+        <url-pattern>*.css</url-pattern>
+    </servlet-mapping>
 </web-app>

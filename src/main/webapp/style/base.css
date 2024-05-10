@@ -6,3 +6,8 @@
 body {
     font-family: "VarelaRound", sans-serif;
 }
+
+.icon {
+    height: 24px;
+    width: 24px;
+}

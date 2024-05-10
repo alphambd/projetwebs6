@@ -1,17 +1,7 @@
-<%--
-<%@ include file="base.jsp" %>
 
-<div class="container">
-    <!-- Contenu spÃ©cifique Ã  cette page -->
-    <h1 class="display-4">liste de Documents</h1>
-    <div class="alert alert-success" role="alert">
-        Ceci est une alerte Bootstrap !
-    </div>
-</div>
---%> 
+<%@ include file="Base.jsp" %>
 
-<%@ page language="java" contentType="text/html; charset=UTF-8"
-    pageEncoding="UTF-8"%>
+
 <%@ page import="java.util.ArrayList" %>
 
 
@@ -24,9 +14,7 @@
     boolean erreur = (request.getAttribute("erreur") != null) ? (boolean) request.getAttribute("erreur") : false;
 %>    
 
-<%-- Inclure le header --%>
-<%@ include file="Header.jsp" %>   
-	
+
 	
 	<table class="table is-striped">
 		<tr>
@@ -66,4 +54,3 @@
   		
 
 
-<%@ include file="footer.html" %>  	

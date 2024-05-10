@@ -1,3 +1,10 @@
 .height-header {
     height: 100px;
 }
+
+span {
+    font-size: 18px;
+}
+h2 {
+    font-size: 22px;
+}

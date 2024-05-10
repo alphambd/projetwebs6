@@ -1,4 +1,7 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+         pageEncoding="UTF-8" %>
 <%@ page import="com.example.projetweb.Utilisateur" %>
+
 <link rel="stylesheet" type="text/css" href="style/header.css">
 
 <%
@@ -13,8 +16,10 @@
     <div class="d-flex justify-content-between w-100 ">
         <div class="d-flex align-self-center">
             <% if (u != null) { %>
-            <a class="navbar-link px-2 color-secondary" href="ListeDocuments">Liste de Documents</a>
-            <a class="navbar-link px-2 color-secondary" href="AjouterDocument">Accorder des droits</a>
+            <h2>
+                <a class="navbar-link px-4 color-secondary" href="ListeDocuments">Liste de Documents</a></h2>
+            <h2>
+                <a class="navbar-link px-4 color-secondary" href="AjouterDocument">Accorder des droits</a></h2>
             <% } %>
         </div>
         <div class="d-flex align-self-center">
@@ -26,8 +31,12 @@
                 <button class="button bg-primary border-0">S'inscrire</button>
             </a>
             <% } else { %>
-            <span><%= u.getPseudo() %> </span>
-            <a class="button is-primary" href="Deconnexion">Se déconnecter</a>
+            <span class="align-self-center px-2">
+                <img class="icon" src="images/utilisateur.png" alt="Icone utilisateur"><%= u.getPseudo() %>
+            </span>
+            <a class="px-2 py-1" href="Deconnexion">
+                <button class="button bg-primary border-0">Se déconnecter</button>
+            </a>
             <% } %>
         </div>
     </div>

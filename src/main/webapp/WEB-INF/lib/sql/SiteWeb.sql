@@ -9,8 +9,11 @@ CREATE TABLE User (
 
 CREATE TABLE UserGroup (
 	ID INT AUTO_INCREMENT PRIMARY KEY,
-	UserID INT,
-	FOREIGN KEY (UserID) REFERENCES User(ID)
+	PrincipalUserID INT,
+	PrincipalUserGroupNumber INT,
+	SecondaryUSerID INT, 
+	FOREIGN KEY (SecondaryUserID) REFERENCES User(ID),
+	FOREIGN KEY (PrincipalUserID) REFERENCES User(ID)
 );
 
 

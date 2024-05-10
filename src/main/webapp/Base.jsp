@@ -8,7 +8,7 @@
 <html>
 
 <head>
-    <title>Projet Word Avancé</title>
+    <title>EditANE</title>
     <base href="${pageContext.request.contextPath}/">
 
     <%-- css pour bootstrap --%>

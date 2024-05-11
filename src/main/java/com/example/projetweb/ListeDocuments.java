@@ -34,7 +34,7 @@ public class ListeDocuments extends HttpServlet {
 			rd.forward(request, response);
 		}
 		else {
-			response.sendRedirect("Accueil");
+			response.sendRedirect(request.getContextPath() + "/Accueil");
 		}
 	}
 

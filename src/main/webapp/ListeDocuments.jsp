@@ -1,4 +1,4 @@
-
+<script src="js/listeDocuments.js"></script>
 <%@ include file="Base.jsp" %>
 
 

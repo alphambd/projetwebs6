@@ -12,7 +12,6 @@
 
 <% 
 	request.setAttribute("titre", "Liste de tâches");
-    //boolean erreur = (boolean) request.getAttribute("erreur");
     boolean erreur = (request.getAttribute("erreur") != null) ? (boolean) request.getAttribute("erreur") : false;
 %>
 

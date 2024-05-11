@@ -5,6 +5,7 @@
 	--color-black: #000;
 	--color-grey: #777e90;
 	--color-grey-2: #303030;
+	--color-grey-3: #E0E0E0;
 	--color-danger: #e84d51;
 }
 
@@ -60,6 +61,13 @@
 .color-grey-2{
 	color: var(--color-grey-2) !important;
 
+}
+.bg-grey-3{
+	background-color: var(--color-grey-3) !important;
+}
+
+.color-grey-3{
+	color: var(--color-grey-3) !important;
 }
 
 .bg-danger{

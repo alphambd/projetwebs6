@@ -22,8 +22,9 @@ public class Connexion extends HttpServlet {
             request.setAttribute("erreur", false);
             request.getRequestDispatcher("Connexion.jsp").forward(request, response);
         } else {
-			request.getRequestDispatcher("Accueil.jsp").forward(request, response);
-        }
+			response.sendRedirect(request.getContextPath() + "/Accueil");
+
+		}
     }
 
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
@@ -37,13 +38,14 @@ public class Connexion extends HttpServlet {
 		// authentification
 		boolean userValid = Utilisateur.authentifier(email, mdp);
 		if (!userValid) {
-			errMessage = "Cet utilisateur n'est pas reconnu, veillez vous inscrire d'abord !"; // ? mettre le lien d'insc.
+			errMessage = "Cet utilisateur n'est pas reconnu, veillez vous inscrire d'abord !";
 			request.setAttribute("erreur", true);
 			request.setAttribute("errMessage", errMessage);
-			request.getRequestDispatcher("Accueil.jsp").forward(request, response);
+			request.getRequestDispatcher("Connexion.jsp").forward(request, response);
 		} else {
 			session.setAttribute("utilisateur", new Utilisateur(email, mdp));
-			request.getRequestDispatcher("Accueil.jsp").forward(request, response);
+			response.sendRedirect(request.getContextPath() + "/Accueil");
+
 		}
 	}
 }

@@ -31,9 +31,10 @@
                 <button class="button bg-primary border-0">S'inscrire</button>
             </a>
             <% } else { %>
-            <span class="align-self-center px-2">
-                <img class="icon" src="images/utilisateur.png" alt="Icone utilisateur"><%= u.getPseudo() %>
-            </span>
+            <div class="align-self-center pr-4">
+                <img class="icon" src="images/utilisateur.png" alt="Icone utilisateur">
+                <span><%= u.getPseudo() %></span>
+            </div>
             <a class="px-2 py-1" href="Deconnexion">
                 <button class="button bg-primary border-0">Se déconnecter</button>
             </a>

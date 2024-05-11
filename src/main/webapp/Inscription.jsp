@@ -1,104 +1,75 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+         pageEncoding="UTF-8" %>
 <%@ include file="Base.jsp" %>
 
 <%
     request.setAttribute("titre", "Accueil");
-    //boolean erreur = (boolean) request.getAttribute("erreur");
-    boolean erreur = (request.getAttribute("erreur") != null) ? (boolean) request.getAttribute("erreur") : false;
+    String errMessage = (String) request.getAttribute("errMessage");
+
+    boolean erreur = request.getAttribute("erreur") != null && (boolean) request.getAttribute("erreur");
 %>
-<div class="columns is-centered mt-4 mr-4 ml-4">
-    <div class="column is-half">
-        <div class="block">
-            <%
-                if (erreur) {
-            %>
-            <article class="message is-danger">
-                <div class="message-header">
-                    <p>Erreur</p>
+<div class="container encart bg-white ">
+    <form class="h-100" method="post" action="">
+        <div class="h-50 col-8 mx-auto">
+            <div class="row pad-top-40">
+                <div class="col">
+                    <div class="form-group">
+                        <label for="pseudo" class="color-secondary">Pseudo</label>
+                    </div>
+                    <div class="form-group">
+                        <% if (erreur) { %>
+                        <input id="pseudo" class="form-control input-p color-secondary bg-grey-3" type="text" name="pseudo"
+                               value="${ param.pseudo }">
+                        <% } else { %>
+                        <input id="pseudo" class="form-control input-p color-secondary bg-grey-3" type="text" name="pseudo">
+                        <% } %>
+                    </div>
                 </div>
-                <div class="message-body">
-                    <p> ${ errMessage } </p>
+            </div>
+            <div class="row pad-top-15">
+                <div class="col">
+                    <div class="form-group">
+                        <label for="email" class="color-secondary">Email</label>
+                    </div>
+                    <div class="form-group">
+                        <% if (erreur) { %>
+                        <input id="email" class="form-control input-p color-secondary bg-grey-3" type="text" name="email"
+                               value="${ param.email }">
+                        <% } else { %>
+                        <input id="email" class="form-control input-p color-secondary bg-grey-3" type="text" name="email">
+                        <% } %>
+                    </div>
                 </div>
-            </article>
-            <%
-                }
-            %>
-            <form class="box" method="post" action="">
-                <div class="field">
-                    <label for="nom" class="label">nom</label>
+            </div>
 
-                    <div class="control">
-                        <%
-                            if (erreur) {
-                        %>
-                        <input id="nom" class="input" type="text" name="nom" value="${ param.nom }">
-                        <%
-                        } else {
-                        %>
-                        <input id="nom" class="input" type="text" name="nom">
-                        <%
-                            }
-                        %>
+            <div class="row pad-top-15">
+                <div class="col">
+                    <div class="form-group">
+                        <label for="mdp" class="color-secondary">Mot de passe</label>
+                    </div>
+                    <div class="form-group">
+                        <input id="mdp" class="form-control input-p color-secondary bg-grey-3" type="password" name="mdp">
                     </div>
                 </div>
-                <div class="field">
-                    <label for="prenom" class="label">prenom</label>
-
-                    <div class="control">
-                        <%
-                            if (erreur) {
-                        %>
-                        <input id="prenom" class="input" type="text" name="prenom" value="${ param.prenom }">
-                        <%
-                        } else {
-                        %>
-                        <input id="prenom" class="input" type="text" name="prenom">
-                        <%
-                            }
-                        %>
-                    </div>
-                </div>
-                <div class="field">
-                    <label for="pseudo" class="label">pseudo</label>
-
-                    <div class="control">
-                        <%
-                            if (erreur) {
-                        %>
-                        <input id="pseudo" class="input" type="text" name="pseudo" value="${ param.pseudo }">
-                        <%
-                        } else {
-                        %>
-                        <input id="pseudo" class="input" type="text" name="pseudo">
-                        <%
-                            }
-                        %>
-                    </div>
-                </div>
-                <div class="field">
-                    <label for="email" class="label">email</label>
-
-                    <div class="control">
-                        <%
-                            if (erreur) {
-                        %>
-                        <input id="email" class="input" type="text" name="email" value="${ param.email }">
-                        <%
-                        } else {
-                        %>
-                        <input id="email" class="input" type="text" name="email">
-                        <%
-                            }
-                        %>
-                    </div>
-                </div>
-                <div class="field">
-                    <label for="mdp" class="label">mot de passe</label>
-                    <div class="control">
-                        <input id="mdp" class="input" type="password" name="mdp" placeholder="********">
-                    </div>
-                </div>
-                <button class="button is-primary">Se connecter</button>
-            </form>
+            </div>
         </div>
-    </div>
+        <%
+            if (erreur) {
+        %>
+        <article class="message is-danger">
+            <div class="message-header">
+                <p>Erreur</p>
+            </div>
+            <div class="message-body">
+                <p><%= errMessage %>
+                </p>
+            </div>
+        </article>
+        <%
+            }
+        %>
+        <div class="d-flex justify-content-center pad-top-160">
+            <button class="button3 bg-primary border-0">S'inscrire</button>
+        </div>
+    </form>
 </div>

@@ -32,8 +32,8 @@ public class Inscription extends HttpServlet {
 	
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		// récupération champs formulaire
-		String nom = request.getParameter("nom");
-		String prenom = request.getParameter("prenom");
+		String nom = "nom";
+		String prenom = "prenom";
 		String pseudo = request.getParameter("pseudo");
 		String email = request.getParameter("email");
 		String mdp = request.getParameter("mdp");

@@ -1,7 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
          pageEncoding="UTF-8" %>
 <%@ page import="com.example.projetweb.Utilisateur" %>
-<link rel="stylesheet" type="text/css" href="style/accueil.css">
 <%@ include file="Base.jsp" %>
 
 <%

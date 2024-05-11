@@ -19,5 +19,10 @@
   <context-param>
 	<param-name>JDBC_PASSWORD</param-name>
 	<param-value>multipass</param-value>
+<<<<<<< HEAD
   </context-param>
 </web-app>
+=======
+  </context-param> 
+</web-app>
+>>>>>>> origin/handleDocument

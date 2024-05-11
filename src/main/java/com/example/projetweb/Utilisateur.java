@@ -1,5 +1,7 @@
 package com.example.projetweb;
 
+import java.util.ArrayList;
+
 public class Utilisateur {
 	private String nom;
 	private String prenom;
@@ -7,6 +9,13 @@ public class Utilisateur {
 	private String email;
 	private String mdp;
 	private int id;
+	
+	public Utilisateur() { }
+	
+	public Utilisateur(String e, String mdp) {
+		this.email = e;
+		this.mdp = mdp;
+	}
 	
 	public Utilisateur(String n, String pn, String ps, String e, String pass) {
 		this.nom = n;
@@ -56,13 +65,21 @@ public class Utilisateur {
 		this.id = id;
 	}
 	
-	public static boolean authentifier(String n, String pn, String ps, String e, String pass){
+	// Vérifie si les infos du user sont valides, si oui l'ajoute dans la BD
+	public static boolean isValid(String n, String pn, String ps, String e, String pass){
 		if(n.length() >= 2 && pn.length() >= 2 && ps.length() >= 2 && e.length() >= 10 && pass.length() >= 2) {
 			return true;
 		}
 		
 		return false;
-	}	
+	}
 	
-
+	// vérifie si le user existe dans BD
+	public static boolean authentifier(String e, String pass){
+		if(e.length() >= 2 && pass.length() >= 2) {
+			return true;
+		}
+		
+		return false;
+	}	
 }

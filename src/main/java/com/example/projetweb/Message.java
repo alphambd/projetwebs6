@@ -5,6 +5,8 @@ public class Message {
 	private int id_user;
 	private String contenu;
 	
+	public Message() {}
+	
 	public Message(int idu, String c) {
 		this.id_user = idu;
 		this.contenu = c;

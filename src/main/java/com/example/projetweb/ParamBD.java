@@ -10,11 +10,11 @@ import java.sql.Statement;
 import jakarta.servlet.ServletContext;
 
 public class ParamBD {
-	protected String bdUrl;
-	protected String bdLogin;
-	protected String bdPassword;
+	protected static String bdUrl;
+	protected static String bdLogin;
+	protected static String bdPassword;
 	
-	public void init(ServletContext context) throws SQLException {
+	public static void init(ServletContext context) {
 		try {
 			Class.forName(context.getInitParameter("JDBC_DRIVER"));
 			bdUrl = context.getInitParameter("JDBC_URL");
@@ -23,7 +23,7 @@ public class ParamBD {
 		} catch (ClassNotFoundException e) {
 			e.printStackTrace();
 		}
-		testRentreeDonnees();
+		//testRentreeDonnees();
 	}
 	
 	public Connection connecterBDD() throws SQLException {
@@ -56,12 +56,16 @@ public class ParamBD {
 			ps.setString(4, role);
 	
 			ps.executeUpdate();
+			ps.close();
 			}catch(SQLException e) {
 				System.out.println("Erreur lors de la préparation de la déclaration de CreerNouveauUser : " + e.getMessage());
 			}
+			connexion.close();
 		}catch(SQLException e) {
 			System.out.println("Erreur lors de la connexion à la BDD : " + e.getMessage());
 		}
+		
+		
 	}
 	
 	// Renvoie l'ID associée au Groupe d'utilisateur qui à été créé. 
@@ -77,9 +81,11 @@ public class ParamBD {
 					ps.setInt(2, id);
 					ps.executeUpdate();
 				}
+				ps.close();
 			} catch(SQLException e) {
 				System.out.println("Err lors de la préparation du statement dans creerGroupeUsers : " + e.getMessage());
 			}
+			connexion.close();
 		}catch(SQLException e) {
 			System.out.println("Erreur lors de la connection à la BDD depuis creerGroupeUsers : " + e.getMessage());
 		}
@@ -98,11 +104,14 @@ public class ParamBD {
 					if(rs.next()) {
 						return rs.getInt("ID");
 					}
+					rs.close();
 				}
+				ps.close();
 			}catch(SQLException e) {
 				System.out.println("Err préparation du statement dans getUserID : " + e.getMessage());
 				return -1;
 			}
+			connexion.close();
 		}catch(SQLException e) {
 			System.out.println("Err connection BDD dans getUserID : " + e.getMessage());
 			return -1;
@@ -129,7 +138,9 @@ public class ParamBD {
 					if(rs.next()) {
 						idMessage = rs.getInt(1);
 					}
+					rs.close();
 				}
+				ps.close();
 			}catch(SQLException e) {
 				System.out.println("Err préparation du statement dans creerDocument : " + e.getMessage());
 			}
@@ -145,7 +156,9 @@ public class ParamBD {
 					if(rs.next()) {
 						idListMessage = rs.getInt(1);
 					}
+					rs.close();
 				}
+				ps.close();
 			}catch(SQLException e) {
 				System.out.println("Err préparation du statement dans creerDocument : " + e.getMessage());
 			}
@@ -161,7 +174,9 @@ public class ParamBD {
 					if(rs.next()) {
 						idChat = rs.getInt(1);
 					}
+					rs.close();
 				}
+				ps.close();
 			}catch(SQLException e) {
 				System.out.println("Err préparation statement dans creerDocument : " + e.getMessage());
 			}
@@ -174,7 +189,9 @@ public class ParamBD {
 				if(rs.next()) {
 					idText = rs.getInt(1);
 				}
+				rs.close();
 			}
+			st.close();
 			
 
 			// Création du document
@@ -187,15 +204,17 @@ public class ParamBD {
 				ps.setInt(2, idChat);
 				ps.setInt(3, idText);
 				ps.executeUpdate();
+				ps.close();
 			}catch(SQLException e) {
 				System.out.println("Err préparation statement creerDocument : " + e.getMessage());
 			}
-			
+
+			connexion.close();
 		}catch(SQLException e) {
 			System.out.println("Err connection BDD dans creerDocument : " + e.getMessage());
 		}
-		
 	}
+
 }
 
 

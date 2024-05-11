@@ -1,18 +1,20 @@
 package com.example.projetweb;
 
-import java.sql.Date;
+import java.util.Date;
 
 public class Document {
 	private int id;
-	private int id_groupe;
+	private int idGroupe;
 	private String nom;
-	private Date date_creation;
+	private Date dateCreation;
 	private String contenu;
 	
-	public Document(int idg, String n, Date d, String c) {
-		this.id_groupe = idg;
+	public Document() {}
+	
+	public Document(int idg, String n, String c) {
+		this.idGroupe = idg;
 		this.nom = n;
-		this.date_creation = d;
+		this.dateCreation = new Date();
 		this.contenu = c;
 	}
 
@@ -24,12 +26,12 @@ public class Document {
 		this.id = id;
 	}
 
-	public int getId_groupe() {
-		return id_groupe;
+	public int getIdGroupe() {
+		return idGroupe;
 	}
 
-	public void setId_groupe(int id_groupe) {
-		this.id_groupe = id_groupe;
+	public void setIdGroupe(int id_groupe) {
+		this.idGroupe = id_groupe;
 	}
 
 	public String getNom() {
@@ -41,11 +43,11 @@ public class Document {
 	}
 
 	public Date getDateCreation() {
-		return date_creation;
+		return dateCreation;
 	}
 
 	public void setDateCreation(Date date_c) {
-		this.date_creation = date_c;
+		this.dateCreation = date_c;
 	}
 
 	public String getContenu() {
@@ -63,6 +65,10 @@ public class Document {
 	
 	// Pour recevoir un message
 	public void recevoirMessage() {
+		
+	}
+	
+	public static void ajouterDocument(Document d) {
 		
 	}
 }

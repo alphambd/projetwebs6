@@ -16,8 +16,8 @@
     <div class="d-flex justify-content-between w-100 ">
         <div class="d-flex align-self-center">
             <% if (u != null) { %>
-            <h2 id="listeDocuments" class="active">
-                <a class="navbar-link px-4 color-secondary active" href="ListeDocuments">Liste de Documents</a>
+            <h2 id="listeDocuments">
+                <a class="navbar-link px-4 color-secondary" href="ListeDocuments">Liste de Documents</a>
             </h2>
             <h2 id="AccorderDroits">
                 <a class="navbar-link px-4 color-secondary" href="AjouterDocument">Accorder des Droits</a>

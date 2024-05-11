@@ -1,0 +1,27 @@
+.document-container {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.document {
+    width: calc(25% - 4px); /* 25% pour chaque document avec 4% de marge */
+    margin-right: 4px; /* Ecart entre les divs */
+    margin-bottom: 10px; /* Ecart entre les lignes de documents */
+    border: 1px solid #ccc; /* Bordure autour de chaque document */
+    box-sizing: border-box; /* Pour inclure la bordure dans le calcul de la taille */
+}
+
+.document-info {
+    padding: 10px;
+}
+
+.document-actions {
+    padding: 5px;
+    background-color: #f9f9f9;
+    border-top: 1px solid #ccc;
+    text-align: center;
+}
+
+.document-actions a {
+    margin-right: 10px;
+}

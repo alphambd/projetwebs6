@@ -1,0 +1,27 @@
+Index: target/projetWeb-1.0-SNAPSHOT/WEB-INF/web.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+><?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<web-app xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns=\"http://xmlns.jcp.org/xml/ns/javaee\" xsi:schemaLocation=\"http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-app_4_0.xsd\" version=\"4.0\">\n  <display-name>Projet_Web_S2</display-name>\n  <welcome-file-list>\n    <welcome-file></welcome-file>\n  </welcome-file-list>\n  <context-param>\n\t<param-name>JDBC_DRIVER</param-name>\n\t<param-value>com.mysql.cj.jdbc.Driver</param-value>\n  </context-param>\n  <context-param>\n\t<param-name>JDBC_URL</param-name>\n\t<param-value>jdbc:mysql://localhost:3306/SiteWeb</param-value>\n  </context-param>\n  <context-param>\n\t<param-name>JDBC_LOGIN</param-name>\n\t<!-- <param-value>webuser</param-value> -->\n\t<param-value>javaee</param-value>\n  </context-param>\n  <context-param>\n\t<param-name>JDBC_PASSWORD</param-name>\n\t<!-- <param-value>multipass</param-value> -->\n\t<param-value>Jav-99590446622</param-value>\n  </context-param> \n</web-app>
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/target/projetWeb-1.0-SNAPSHOT/WEB-INF/web.xml b/target/projetWeb-1.0-SNAPSHOT/WEB-INF/web.xml
+--- a/target/projetWeb-1.0-SNAPSHOT/WEB-INF/web.xml	
++++ b/target/projetWeb-1.0-SNAPSHOT/WEB-INF/web.xml	
+@@ -14,12 +14,10 @@
+   </context-param>
+   <context-param>
+ 	<param-name>JDBC_LOGIN</param-name>
+-	<!-- <param-value>webuser</param-value> -->
+-	<param-value>javaee</param-value>
++	<param-value>webuser</param-value>
+   </context-param>
+   <context-param>
+ 	<param-name>JDBC_PASSWORD</param-name>
+-	<!-- <param-value>multipass</param-value> -->
+-	<param-value>Jav-99590446622</param-value>
++	<param-value>multipass</param-value>
+   </context-param> 
+-</web-app>
+\ No newline at end of file
++</web-app>

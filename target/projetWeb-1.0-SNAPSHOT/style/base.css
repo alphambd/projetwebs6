@@ -1,0 +1,30 @@
+@font-face {
+    font-family: "VarelaRound";
+    src: url('../fonts/VarelaRound.ttf') format('truetype');
+}
+
+body {
+    font-family: "VarelaRound", sans-serif;
+}
+
+.icon {
+    height: 24px;
+    width: 24px;
+}
+
+.encart {
+    height: 650px;
+    width: 1000px;
+    box-shadow: 5px 5px var(--color-primary), 5px -5px var(--color-primary), -5px -5px var(--color-primary), -5px 5px var(--color-primary);
+    border-radius: 40px;
+    margin-top: 100px;
+}
+
+label {
+    font-size: 24px;
+}
+
+.input-p {
+    border-radius: 20px;
+    height: 45px;
+}

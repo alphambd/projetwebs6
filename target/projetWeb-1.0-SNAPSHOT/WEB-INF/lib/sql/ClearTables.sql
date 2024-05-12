@@ -1,0 +1,7 @@
+DROP TABLE Document;
+DROP TABLE Chat;
+DROP TABLE ListMessage;
+DROP TABLE Message;
+DROP TABLE UserGroup;
+DROP TABLE User;
+DROP TABLE Text;

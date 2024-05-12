@@ -1,0 +1,79 @@
+:root {
+	--color-primary: #2eb1ba;
+	--color-secondary: #01113b;
+	--color-white: #fff;
+	--color-black: #000;
+	--color-grey: #777e90;
+	--color-grey-2: #303030;
+	--color-grey-3: #E0E0E0;
+	--color-danger: #e84d51;
+}
+
+.bg-primary{
+	background-color: var(--color-primary) !important;
+}
+
+.color-primary{
+	color: var(--color-primary) !important;
+
+}
+.border-color-primary{
+	border-color: var(--color-primary) !important;
+}
+
+.bg-secondary{
+	background-color: var(--color-secondary) !important;
+}
+.color-secondary{
+	color: var(--color-secondary) !important;
+
+}
+
+.bg-white{
+	background-color: var(--color-white) !important;
+}
+
+.color-white{
+	color: var(--color-white) !important;
+
+}
+
+.bg-black{
+	background-color: var(--color-black) !important;
+}
+
+.color-black{
+	color: var(--color-black) !important;
+
+}
+.bg-grey{
+	background-color: var(--color-grey) !important;
+}
+
+.color-grey{
+	color: var(--color-grey) !important;
+
+}
+.bg-grey-2{
+	background-color: var(--color-grey-2) !important;
+}
+
+.color-grey-2{
+	color: var(--color-grey-2) !important;
+
+}
+.bg-grey-3{
+	background-color: var(--color-grey-3) !important;
+}
+
+.color-grey-3{
+	color: var(--color-grey-3) !important;
+}
+
+.bg-danger{
+	background-color: var(--color-danger) !important;
+}
+
+.color-danger{
+	color: var(--color-danger) !important;
+}

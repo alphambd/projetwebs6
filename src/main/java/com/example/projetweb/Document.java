@@ -4,20 +4,20 @@ import java.util.Date;
 
 public class Document {
 	private int id;
-	private int idGroupe;
+	private String groupe;
+	private int chatId;
 	private String nom;
 	private Date dateCreation;
 	private String contenu;
 	
 	public Document() {}
 	
-	public Document(int idg, String n, String c) {
-		this.idGroupe = idg;
+	public Document(String n, String g) {
 		this.nom = n;
+		this.groupe = g;
 		this.dateCreation = new Date();
-		this.contenu = c;
 	}
-
+	
 	public int getId() {
 		return id;
 	}
@@ -25,13 +25,13 @@ public class Document {
 	public void setId(int id) {
 		this.id = id;
 	}
-
-	public int getIdGroupe() {
-		return idGroupe;
+	
+	public int getChatId() {
+		return chatId;
 	}
 
-	public void setIdGroupe(int id_groupe) {
-		this.idGroupe = id_groupe;
+	public void setChatId(int chatId) {
+		this.chatId = chatId;
 	}
 
 	public String getNom() {
@@ -46,18 +46,26 @@ public class Document {
 		return dateCreation;
 	}
 
-	public void setDateCreation(Date date_c) {
-		this.dateCreation = date_c;
+	public void setDateCreation(Date dateCreation) {
+		this.dateCreation = dateCreation;
 	}
 
 	public String getContenu() {
 		return contenu;
 	}
 
+	public String getGroupe() {
+		return groupe;
+	}
+
+	public void setGroupe(String groupe) {
+		this.groupe = groupe;
+	}
+
 	public void setContenu(String contenu) {
 		this.contenu = contenu;
 	}
-	
+
 	// Envoie un message
 	public void envoyerMessage() {
 		

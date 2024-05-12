@@ -7,6 +7,7 @@
 	//boolean erreur = (boolean) request.getAttribute("erreur");
 	boolean erreur = (request.getAttribute("erreur") != null) ? (boolean) request.getAttribute("erreur") : false;
 %>    
+
 <%@ include file="Header.jsp" %>    
   <div class="columns is-centered mt-4 mr-4 ml-4"> 
     <div class="column is-half">
@@ -27,64 +28,12 @@
 %>		
         <form class="box" method="post" action="">
 		  <div class="field">
-			<label for="nom" class="label">nom</label>
-			
-			<div class="control">
-<%
-			if(erreur){
-%>		    
-			  <input id="nom" class="input" type="text" name="nom" value="${ param.nom }">
-<%
-			}else{
-%>			    
-			  <input id="nom" class="input" type="text" name="nom">	
-<% 
-			}
-%>	
-            </div>
-		  </div>
-		  <div class="field">
-			<label for="prenom" class="label">prenom</label>
-			
-			<div class="control">
-<%
-			if(erreur){
-%>		    
-			  <input id="prenom" class="input" type="text" name="prenom" value="${ param.prenom }">
-<%
-			}else{
-%>			    
-			  <input id="prenom" class="input" type="text" name="prenom">	
-<% 
-			}
-%>	
-            </div>
-		  </div>
-		  <div class="field">
-			<label for="pseudo" class="label">pseudo</label>
-			
-			<div class="control">
-<%
-			if(erreur){
-%>		    
-			  <input id="pseudo" class="input" type="text" name="pseudo" value="${ param.pseudo }">
-<%
-			}else{
-%>			    
-			  <input id="pseudo" class="input" type="text" name="pseudo">	
-<% 
-			}
-%>	
-            </div>
-		  </div>
-		  <div class="field">
 			<label for="email" class="label">email</label>
-			
 			<div class="control">
 <%
 			if(erreur){
 %>		    
-			  <input id="email" class="input" type="text" name="email" value="${ param.email }">
+			  <input id="email" class="input" type="text" name="email" value="<%= request.getParameter("email") %>">
 <%
 			}else{
 %>			    

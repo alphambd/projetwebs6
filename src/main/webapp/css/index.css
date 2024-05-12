@@ -1,0 +1,95 @@
+/* Font Awesome Icons */
+@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css');
+
+/* Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Poppins&display=swap');
+
+/*
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+body {
+  background-color: #338cf4;
+}
+*/
+
+
+/*
+--------------------- Notes Calendar ---------------------
+display : felx;         // dispose les élément du conteneur de manière flexible
+align-items : center    // aligne les enfants sur l'axe transversalle (ici verticale)
+justify-content: center;// "    ....    "
+min-height: 100vh;      // hauteur minimale (100%) vh=viewport height (h d la vue)
+font-weight: 500;       // val entre 100 et 900 dont 400 la val normal, au dessus = gras
+line-height:            // contrôle l'espace entre les lignes de texte à l'intérieur d'1 element
+flex-wrap:  wrap;       // utilisé avec flexbox (display), pr dire si ls élmnts sont sur 1 ou +sieurs lignes
+                            wrap : +sieurs lignes, ils reviennent à la ligne si nécessaire
+                            nowrap : sur 1 ligne, ils rétrécissent si nécéssaire
+z-index : 1;            // ordre de supposition des élément z(profondeur), 1 elem avc z sup. au dessus d'1 avec z inf
+
+
+--------------------- Notes Clock  ---------------------
+--nomVariable: valeur;  // délare une variable en CSS
+prop: var(--nomVar);    // utilise une variable css
+:root { ... }           // C'est une pseudo-classe qui cible l'élément racine 
+                            du document, qui est généralement la balise <html>. 
+                            Dans ce contexte, elle est utilisée pour définir 
+                            des variables CSS globales.
+flex-direction: column; // Utiliser avec "display: flex;" indique la direction des 
+                            éléments flexibles (row/row-reverse/column/column-reverse)
+gap: 10px;              // utilisé avec flexbox, définit un esp. entre ls éléments flexibles
+inset: 20px;            // regroupe margin + padding, il spécifie (top, right, bottom, right) en même temps
+e::before{content: "";} // ::before -> pseudo-élément, créé un élément enfant 
+                            virtuel avant le contenu de l'élément ciblé par le sélecteur.  
+                            content: "" -> contenu du pseudo vide, signifie 
+                            que le pseudo-élément n'affichera aucun contenu.      
+                            NB: il existe le pseudo-elem ::afer 
+
+.class1.class2 {}        // élément ayant à la fois class1 et class2
+.class1 .class2 {}       // élément ayant class2 déscendans d'1 ayant class1
+line-style: none;        // enlève les puces ou les numéros (à appl. sur ul)
+text-decoration: none;   // enlève les ... comme le surlignement des liens
+
+--------------------- Notes Text Editor  ---------------------
+box-sizing: border-box; // modifie la boite de modéslisation d'un elem en incluant les marges 
+                           et les bordures dans la largeur et la hauteur totales de la boîte, 
+                           au lieu de les ajouter à celles-ci
+width: 90vmin;          // "vmin" : C'est une unité relative qui représente la plus petite des deux 
+                            dimensions entre la hauteur (vmin) et la largeur (vmin) de la vue .            
+                            "90vmin": sera égale à 90% de la plus petite dimension entre la hauteur 
+                            et la largeur de la vue.
+position: absolute;     // positionne l'élément de manière absolue par rapport à son premier ancêtre 
+                           positionné ou par rapport à l'élément parent qui a une position relative, fixe ou absolue.
+transform: 
+ translate(-50%, -50%); // est utilisé pour centrer l'élément horizontalement et verticalement.
+left: 50%;              // positionne l'élément à 50% de la largeur de son parent le plus proche qui 
+                           a une position relative, absolute ou fixed.
+top: 50%;               // positionne l'élément à 50% de la hauteur de son parent le plus proche qui 
+                           a une position relative, absolute ou fixed.
+box-shadow:             // 0px décalage horizontal, 25px décalage vertical, ombre de flou de 50px et une 
+   0 25px 50px             couleur rgba(7, 20, 35, 0.2) qui donne une teinte de gris avec une faible opacité.
+   rgba(7, 20, 35, 0.2);
+display: grid;           // est utilisé pour créer un conteneur de grille, les enfants de cet élément seront 
+                           placés dans une grille bidimensionnelle. La grille permet de positionner et 
+                           d'agencer les éléments de manière flexible.
+outline: none;          // outline permet de définir un contour autour des éléments. outline: none; supprime 
+                           tout contour par défaut autour de l'élément. souvent utilisé pour désactiver le 
+                           contour lorsqu'un élément est cliqué ou mis en surbrillance.
+-webkit-appearance:     // Ces 2 prop. sont utilisées pour réinitialiser l'apparence par défaut d'un élément
+            none;          telle que définie par le navigateur (Chrome, Safari, Firefox, etc.)
+-moz-appearance: none;     Utiliser pour assurer la compatibilité avec les anciens navigateurs
+appearance: none;       // cible tous les navigateur, peut ne pas être pris en compte par certain navigateurs
+input[type="color"]::-webkit-color-swatch
+                        // ::-webkit-color-swatch C'est un pseudo-élément (::) spécifique à WebKit qui cible 
+                           la vignette de couleur du sélecteur de couleur. Dans les navigateurs WebKit (chrome et safari), 
+                           cette vignette est généralement affichée à côté de l'input de type "color" et 
+                           représente la couleur sélectionnée par l'utilisateur.
+box-shadow: 0 0 0 2px #ffffff, 0 0 0 3px #020929;
+                        // utilise deux ombres pour créer un effet de bordure
+    0 0 0 2px #ffffff      ombre intérieure, décalage horizontal et vertical de 0, pas de flou, et une étendue de 2 pixels, 
+                           de couleur blanche (#ffffff).
+    0 0 0 3px #020929      ombre extérieure avec ..., étendue de 3 pixels et une couleur foncée (#020929).
+
+*/

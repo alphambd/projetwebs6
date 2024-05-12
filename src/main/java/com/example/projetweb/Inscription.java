@@ -14,6 +14,10 @@ import jakarta.servlet.http.HttpSession;
 public class Inscription extends HttpServlet {
 	private static final long serialVersionUID = 1L;
 	
+	public void init() {
+    	ParamBD.init(this.getServletContext());
+    }
+	
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		request.setAttribute("contextPath", request.getContextPath());
 		HttpSession session = request.getSession();
@@ -22,7 +26,7 @@ public class Inscription extends HttpServlet {
 		// s'il ne s'est pas inscrit, on le rédirige vers l'inscription
 		if (u == null) {
 			request.setAttribute("erreur", false);
-			request.getRequestDispatcher("Inscription.jsp").forward(request, response);
+			request.getRequestDispatcher("WEB-INF/Inscription.jsp").forward(request, response);
 		}
 		// s'il est déjà inscrit ? rediriger vers Accueil
 		else {
@@ -34,23 +38,19 @@ public class Inscription extends HttpServlet {
 		// récupération champs formulaire
 		String nom = request.getParameter("nom");
 		String prenom = request.getParameter("prenom");
-		String pseudo = request.getParameter("pseudo");
 		String email = request.getParameter("email");
 		String mdp = request.getParameter("mdp");
 		
 		String errMessage;
 		
 		// authentification 
-		boolean userValid = Utilisateur.isValid(nom, prenom, pseudo, email, mdp);
-		if(!userValid) {
-			errMessage = "Les informations saisie sont incorrectes !";
-			
-			request.setAttribute("erreur", true);
-			request.setAttribute("errMessage", errMessage);
-			request.getRequestDispatcher("Inscription.jsp").forward(request, response);
+		Utilisateur u = ParamBD.ajouterUtilisateur(nom, prenom, email, mdp);
+		if(u == null) {			
+			request.setAttribute("erreur", true); 
+			request.setAttribute("errMessage", ParamBD.errMessage);
+			request.getRequestDispatcher("WEB-INF/Inscription.jsp").forward(request, response);
 		}
-		else {
-			Utilisateur u = new Utilisateur(nom, prenom, pseudo, email, mdp);
+		else { 
 			HttpSession session = request.getSession();
 			
 			session.setAttribute("erreur", false);

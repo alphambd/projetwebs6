@@ -20,19 +20,54 @@
 		  </div>
 		  <div class="message-body">
 		    <p> ${ errMessage } </p>
-		  </div>
+		  </div> 
 		</article>
 <%
 	  }
 %>		
-        <form class="box" method="post" action="">
+        <form class="box" method="post" action="Inscription">
 		  <div class="field">
-			<label for="email" class="label">email</label>
+			<label for="nom" class="label">nom</label>
+			
 			<div class="control">
 <%
 			if(erreur){
 %>		    
-			  <input id="email" class="input" type="text" name="email" value="<%= request.getParameter("email") %>">
+			  <input id="nom" class="input" type="text" name="nom" value="${ param.nom }">
+<%
+			}else{
+%>			    
+			  <input id="nom" class="input" type="text" name="nom">	
+<% 
+			}
+%>	
+            </div>
+		  </div>
+		  <div class="field">
+			<label for="prenom" class="label">prenom</label>
+			
+			<div class="control">
+<%
+			if(erreur){
+%>		    
+			  <input id="prenom" class="input" type="text" name="prenom" value="${ param.prenom }">
+<%
+			}else{
+%>			    
+			  <input id="prenom" class="input" type="text" name="prenom">	
+<% 
+			}
+%>	
+            </div>
+		  </div>
+		  <div class="field">
+			<label for="email" class="label">email</label>
+			
+			<div class="control">
+<%
+			if(erreur){
+%>		    
+			  <input id="email" class="input" type="text" name="email" value="${ param.email }">
 <%
 			}else{
 %>			    
@@ -42,6 +77,7 @@
 %>	
             </div>
 		  </div>
+
           <div class="field">
 	        <label for="mdp" class="label">mot de passe</label>
 			<div class="control">
@@ -53,4 +89,5 @@
 	  </div>
     </div>
   </div>
+  
 <%@ include file="footer.html" %>  			  	

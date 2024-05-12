@@ -14,14 +14,26 @@ import jakarta.servlet.http.HttpSession;
 public class Accueil extends HttpServlet {
 	private static final long serialVersionUID = 1L;
 	
+	public void init() {
+    	ParamBD.init(this.getServletContext());
+    	
+    	// On charge les groupes
+    	try {
+			ParamBD.chargerGroupes();
+		} catch (IOException e) {
+			e.printStackTrace();
+		}
+    }
+	
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		request.setAttribute("contextPath", request.getContextPath());
 		HttpSession session = request.getSession();
+		session.setAttribute("listeGroupes", ParamBD.listeGroupes);
 		Utilisateur u = (Utilisateur) session.getAttribute("utilisateur");
 		
 		if (u == null) {
 			request.setAttribute("erreur", false);
-			request.getRequestDispatcher("Accueil.jsp").forward(request, response);
+			request.getRequestDispatcher("WEB-INF/Accueil.jsp").forward(request, response);
 		}
 		else {
 			response.sendRedirect(request.getContextPath() + "/ListeDocuments");
@@ -37,15 +49,19 @@ public class Accueil extends HttpServlet {
 		String errMessage;
 		
 		// authentification 
-		boolean userValid = Utilisateur.authentifier(email, mdp); 
-		if(!userValid) { 
+		int idu = ParamBD.authentifier(email, mdp); 
+		if(idu == -1) { 
 			errMessage = "Cet utilisateur n'est pas reconnu, veillez vous inscrire d'abord !"; // ? mettre le lien d'insc.
 			request.setAttribute("erreur", true);
 			request.setAttribute("errMessage", errMessage);
-			request.getRequestDispatcher("Accueil.jsp").forward(request, response);
+			request.getRequestDispatcher("WEB-INF/Accueil.jsp").forward(request, response);
 		}
 		else {
-			session.setAttribute("utilisateur", new Utilisateur (email, mdp));
+			Utilisateur u = new Utilisateur (email, mdp);
+			u.setPrenom(ParamBD.getPrenomByEmail(email));
+			
+			session.setAttribute("listeGroupes", ParamBD.listeGroupes);
+			session.setAttribute("utilisateur", u);
 			response.sendRedirect(request.getContextPath() + "/ListeDocuments");
 		}
 	}

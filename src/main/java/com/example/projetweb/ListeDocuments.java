@@ -21,7 +21,7 @@ public class ListeDocuments extends HttpServlet {
 	public ListeDocuments() {
 		super();
 		for(int i = 0; i<5; i++) {
-			listeDocs.add(new Document(i, "Document"+i, "Contenu document"+i));
+			listeDocs.add(new Document("Document"+i, "Groupe"+i));
 		}
 	}
 	
@@ -30,7 +30,7 @@ public class ListeDocuments extends HttpServlet {
 		Utilisateur u = (Utilisateur) session.getAttribute("utilisateur");
 		if(u != null) {
 			session.setAttribute("listeDocs", listeDocs);
-			RequestDispatcher rd = request.getRequestDispatcher("ListeDocuments.jsp");
+			RequestDispatcher rd = request.getRequestDispatcher("WEB-INF/ListeDocuments.jsp");
 			rd.forward(request, response);
 		}
 		else {

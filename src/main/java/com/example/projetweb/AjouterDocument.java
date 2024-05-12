@@ -1,10 +1,8 @@
 package com.example.projetweb;
 
 import java.io.IOException;
-import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 
-import jakarta.servlet.RequestDispatcher;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -26,7 +24,7 @@ public class AjouterDocument extends HttpServlet {
 		
 		if(u != null) {
 			request.setAttribute("erreur", false);
-			request.getRequestDispatcher("AjouterDocument.jsp").forward(request, response);
+			request.getRequestDispatcher("WEB-INF/AjouterDocument.jsp").forward(request, response);
 		}
 		else {
 			response.sendRedirect("Accueil");
@@ -37,22 +35,33 @@ public class AjouterDocument extends HttpServlet {
 		HttpSession session = request.getSession();
 		Utilisateur u = (Utilisateur) session.getAttribute("utilisateur");
 		
-		String idg, nom, contenu;
+		String groupe, nom, contenu;
+		String errMessage;
 		
 		if(u != null) {
-			idg = request.getParameter("groupe_id");
+			groupe = request.getParameter("groupe");
 			nom = request.getParameter("nom");	
-			contenu = request.getParameter("contenu");
-			
 			// Véririfier s'il y a un champ manquant
-			if(idg == "" || nom == "" || contenu == "") {
+			if(groupe == "" || nom == "") {
+				errMessage = "Les informations saisies sont incorrectes !";
+				
 				request.setAttribute("erreur", true);
-				request.getRequestDispatcher("AjouterTache.jsp").forward(request, response);
+				request.setAttribute("errMessage", errMessage);
+				request.getRequestDispatcher("WEB-INF/AjouterTache.jsp").forward(request, response);
 			}
 			// Si tous les champs sont rempli
-			else {
-				Document.ajouterDocument(new Document(Integer.parseInt(idg), nom, contenu));
-				response.sendRedirect("ListeTaches");
+			else { 
+				ArrayList<Document> l = (ArrayList<Document>) session.getAttribute("listeDocs");
+				Document d = new Document(nom, groupe);
+				l.add(d);
+				Document.ajouterDocument(d);
+				if(!ParamBD.groupeExists(groupe)) {
+					ParamBD.ajouterGroupe(groupe);
+					ParamBD.chargerGroupes();
+					session.setAttribute("listeGroupes", ParamBD.listeGroupes);
+				}
+				
+				response.sendRedirect("ListeDocuments");
 			}
 		}
 		else {

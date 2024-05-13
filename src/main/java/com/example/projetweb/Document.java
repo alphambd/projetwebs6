@@ -4,18 +4,31 @@ import java.util.Date;
 
 public class Document {
 	private int id;
+	private int groupeId;
 	private String groupe;
 	private int chatId;
 	private String nom;
 	private Date dateCreation;
-	private String contenu;
+	private String texte;
 	
 	public Document() {}
 	
-	public Document(String n, String g) {
+	public Document(String n) { 
 		this.nom = n;
-		this.groupe = g;
 		this.dateCreation = new Date();
+	}
+	
+	public Document(String n, int gId) { 
+		this.nom = n;
+		this.groupeId = gId;
+		this.dateCreation = new Date();
+	}
+	
+	public Document(int i, String n, int gId, Date d) {
+		this.id = i;
+		this.nom = n;
+		this.groupeId = gId;
+		this.dateCreation = d;
 	}
 	
 	public int getId() {
@@ -50,8 +63,8 @@ public class Document {
 		this.dateCreation = dateCreation;
 	}
 
-	public String getContenu() {
-		return contenu;
+	public String getTexte() {
+		return texte;
 	}
 
 	public String getGroupe() {
@@ -62,21 +75,15 @@ public class Document {
 		this.groupe = groupe;
 	}
 
-	public void setContenu(String contenu) {
-		this.contenu = contenu;
+	public void setTexte(String t) {
+		this.texte = t;
 	}
 
-	// Envoie un message
-	public void envoyerMessage() {
-		
+	public int getGroupeId() {
+		return groupeId;
 	}
-	
-	// Pour recevoir un message
-	public void recevoirMessage() {
-		
-	}
-	
-	public static void ajouterDocument(Document d) {
-		
+
+	public void setGroupeId(int groupeId) {
+		this.groupeId = groupeId;
 	}
 }

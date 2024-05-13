@@ -35,7 +35,7 @@ public class Accueil extends HttpServlet {
 			request.setAttribute("erreur", false);
 			request.getRequestDispatcher("WEB-INF/Accueil.jsp").forward(request, response);
 		}
-		else {
+		else { 
 			response.sendRedirect(request.getContextPath() + "/ListeDocuments");
 		}		
 	}
@@ -56,7 +56,7 @@ public class Accueil extends HttpServlet {
 			request.setAttribute("errMessage", errMessage);
 			request.getRequestDispatcher("WEB-INF/Accueil.jsp").forward(request, response);
 		}
-		else {
+		else { 
 			Utilisateur u = new Utilisateur (email, mdp);
 			u.setPrenom(ParamBD.getPrenomByEmail(email));
 			

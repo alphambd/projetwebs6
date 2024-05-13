@@ -54,10 +54,7 @@ public class AjouterGroupe extends HttpServlet {
 			// Si tous les champs sont rempli
 			else { 
 				ArrayList<Document> l = (ArrayList<Document>) session.getAttribute("listeDocs");
-				Document d = new Document(nom, groupe);
-				l.add(d);
-				Document.ajouterDocument(d);
-				
+				// ...
 				response.sendRedirect("ListeDocuments");
 			}
 		}

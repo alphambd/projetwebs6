@@ -3,7 +3,7 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
 <% 
-	request.setAttribute("titre", "Accueil");
+	request.setAttribute("titre", "AjouterDocument");
 	//boolean erreur = (boolean) request.getAttribute("erreur");
 	boolean erreur = (request.getAttribute("erreur") != null) ? (boolean) request.getAttribute("erreur") : false;
 %>    
@@ -44,56 +44,13 @@
             </div>
 		  </div>
 		  
-		  <div class="field">
-			<label for="groupe" class="label">Groupe</label>
-			
-			<div class="control">
- 			  <input type="radio" id="choix-liste-groupes" name="groupe" value="existant" checked onchange="toggleGroupe()">
-        	  <label for="choix-liste-groupes">Groupes existants </label>
-	          <select id="liste-groupes">
-	            <c:forEach var="g" items="${ listeGroupes }"> 
-	            	<option value="${ g.nom }">${ g.nom }</option> 
-	            </c:forEach>
-	          </select><br>
-	          
-	          <input type="radio" id="choix-new-groupe" name="groupe" value="nouveau" onchange="toggleGroupe()">
-		      <label for="choix-new-groupe">Créer un nouveau groupe </label>
-		
-		      <input type="text" id="new-groupe" name="groupe" style="display: none;">
-			  
-            </div>
-		  </div>
+		 
 		  
-		  <button class="button is-primary" type="submit" onclick="validerGroupe()">Ajouter</button>
+		  <button class="button is-primary" >Ajouter</button>
 		</form>
 	  </div>
     </div>
   </div>    
-        
-    <br><br>
 
-    <script>
-        function toggleGroupe() {
-            var newGroupe = document.getElementById('new-groupe');
-            newGroupe.style.display = (document.getElementById('choix-new-groupe').checked) ? 'block' : 'none';
-        }
-
-        function validerGroupe() {
-            var groupe;
-            var select = document.getElementById('liste-groupes');
-            var option = document.createElement('option');
-            if (document.getElementById('choix-new-groupe').checked) {
-                groupe = document.getElementById('new-groupe').value;
-                document.getElementById("choix-new-groupe").value = groupe;
-            } else {
-                groupe = document.getElementById('liste-groupes').value;
-                document.getElementById("choix-liste-groupes").value = groupe;
-            }
-            
-            // ajouter le groupe à la liste de groupes
-            option.value = groupe;
-            select.add(option);
-        }
-    </script>
   
 <%@ include file="footer.html" %>  			  	

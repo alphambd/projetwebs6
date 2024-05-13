@@ -60,7 +60,7 @@
 	
     <div class="container">
       <div class="options">
-        <!-- Text Format -->
+        <!-- Text Format --> 
         <button id="bold" class="option-button format">
           <i class="fa-solid fa-bold"></i>
         </button>
@@ -148,10 +148,88 @@
           <label for="backColor">Highlight Color</label>
         </div>
       </div>
-      <div id="text-input" contenteditable="true"></div>
+		
+      <textarea id="text-input" class="typing-area" rows="10" cols="100">${ sessionScope.docText }</textarea>
     </div>
-    <!--Script-->
+    
+    
+    <textarea id="myTextarea">Debut texte ...</textarea>
+    
+    <!--Script -->
     <script src="js/document.js"></script>
+  	
+	<script>   
+		
+	const typingArea = document.querySelector(".typing-area");
+	let isUserTyping = false;
+	
+	async function sendText() {
+	    let typingText = typingArea.value;
+	    console.log("Text : "+typingText);
+	    try {
+	        isUserTyping = true;
+	        const resp = await fetch(document.location.href, {
+	            method: "POST",
+	            headers: {
+	                "Content-Type": "application/x-www-form-urlencoded"
+	            },
+	            body: "typingText=" + typingText
+	        });
+	    } catch (error) {
+	        console.error("Error:", error);
+	    } finally {
+	        isUserTyping = false;
+	    }
+	}
+	//typingArea.addEventListener("keyup", sendText);
+	typingArea.addEventListener("input", sendText);
+	
+	async function updateText() {
+	    const resp = await fetch(document.location.href)
+	    const content = await resp.text();
+	    
+	    const parser = new DOMParser();
+	    const doc = parser.parseFromString(content, 'text/html');
+	    const newTextAreaValue = doc.querySelector('.typing-area').value;
+	    	
+	    // Vérifiez si l'utilisateur est en train de saisir du texte
+	    if (!isUserTyping) {
+	        typingArea.value = newTextAreaValue;
+	    }
+	}
+	
+	function connectToWebsocket(){
+		/* Avec l'url de (document.location.href.replace(/^http(.*)/, "ws$1-websocket")), 
+		   quand quand on ajoute un paramètre à la requête, cela perture la communication,
+		   donc on va ignorer les paramètres
+		*/		
+		
+		// Construction de l'URL de base WebSocket
+		const baseUrl = document.location.href.replace(/^http(.*)/, "ws$1");
+		
+		// Suppression des paramètres d'URL de l'URL de base
+		const urlWithoutParams = baseUrl.split("?")[0];
+		
+		// Connexion WebSocket
+		const ws = new WebSocket(urlWithoutParams + "-websocket");
+
+		ws.onopen = function(event){
+			document.querySelector('.typing-area').classList.add('connected');
+		};
+		
+		ws.onclose = function(event){
+			document.querySelector('.typing-area').classList.remove('connected');
+		};
+		
+		ws.onerror = function(event){
+			document.querySelector('.typing-area').classList.remove('connected');
+		};
+		
+		ws.onmessage = function(event){
+			updateText();
+		}
+	}
+	connectToWebsocket();    
 
 
 <%@ include file="footer.html" %>  	

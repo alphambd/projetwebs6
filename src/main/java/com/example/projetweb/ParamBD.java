@@ -8,7 +8,10 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.sql.Timestamp;
+import java.time.Instant;
 import java.util.ArrayList;
+import java.util.Date;
 
 import jakarta.servlet.ServletContext;
 
@@ -20,6 +23,7 @@ public class ParamBD {
 	protected static String errMessage;
 	
 	protected static ArrayList<Groupe> listeGroupes;
+	protected static ArrayList<Document> listeDocuments;
 	
 	public static void init(ServletContext context) {
 		try {
@@ -30,24 +34,11 @@ public class ParamBD {
 		} catch (ClassNotFoundException e) {
 			e.printStackTrace();
 		}
-		//testRentreeDonnees();
 	}
 	
 	public static Connection connecterBDD() throws SQLException {
 		Connection connexion = DriverManager.getConnection(bdUrl, bdLogin, bdPassword);
 		return connexion;
-	}
-	
-	public void testRentreeDonnees() throws SQLException {
-		Connection connexion = connecterBDD();
-		String sql = "INSERT INTO User "
-				+ "VALUES (NULL, 'Nathan', 'THIERY', 'Nath', 'Yooooo', 'SuperAdmin')"
-				+ ";";
-		Statement st = connexion.createStatement();
-		int i = st.executeUpdate(sql);
-		System.out.println(i); // affiche 3 si tout va bien
-		st.close();
-		connexion.close();
 	}
 	
 	// Authentifier l'utilisateur avec email et son mot de passe
@@ -88,7 +79,7 @@ public class ParamBD {
 		boolean userTrouve = false;
 		try {
 			Connection c = connecterBDD();
-			String sql = "SELECT * FROM users "
+			String sql = "SELECT * FROM Users "
 					+ "WHERE Nom = ? AND Prenom = ? AND Email = ? AND Mdp = ?;";
 			
 			PreparedStatement pst = c.prepareStatement(sql);
@@ -134,33 +125,30 @@ public class ParamBD {
 		return groupeTrouve;
 	}
 	
-	public static boolean documentExists(String nom, String groupe) {
-		boolean userTrouve = false;
-		/*try {
+	public static boolean documentExists(String nom) throws FileNotFoundException, IOException {
+		boolean docTrouve = false;
+		try {
 			Connection c = connecterBDD();
-			String sql = "SELECT * FROM users "
-					+ "WHERE Nom = ? AND Prenom = ? AND Email = ? AND Mdp = ?;";
+			String sql = "SELECT * FROM Documents "
+					+ "WHERE Nom = ?;";
 			
 			PreparedStatement pst = c.prepareStatement(sql);
 			pst.setString(1, nom);
-			pst.setString(2, prenom);
-			pst.setString(3, email);
-			pst.setString(4, mdp);
 			
 			ResultSet rs = pst.executeQuery();
 			
-			userTrouve = rs.next();
+			docTrouve = rs.next();
 			
 			rs.close();
 			pst.close();
 			c.close();
 		} catch (SQLException e) {
 			e.printStackTrace();
-		}*/
-		return userTrouve;
+		}
+		return docTrouve;
 	}
 	
-	public static Utilisateur ajouterUtilisateur(String nom, String prenom, String email, String mdp) {		
+	public static Utilisateur ajouterUtilisateur(String nom, String prenom, String email, String mdp, int groupeId) throws FileNotFoundException, IOException {		
 		int rowsAffected = 0;
 		if(userExists(nom, prenom, email, mdp)){
 			errMessage = "Informations déjà existantes !";
@@ -169,14 +157,15 @@ public class ParamBD {
 		else {
 			try {
 				Connection c = connecterBDD();
-				String sql = "INSERT INTO Users (Nom, Prenom, email, Mdp) "
-							 +"VALUES(?, ?, ?, ?);";
+				String sql = "INSERT INTO Users (Nom, Prenom, email, Mdp, GroupeID) "
+							 +"VALUES(?, ?, ?, ?, ?);";
 				
 				PreparedStatement pst = c.prepareStatement(sql);
 				pst.setString(1, nom); 
 				pst.setString(2, prenom);
 				pst.setString(3, email);
 				pst.setString(4, mdp);
+				pst.setInt(5, groupeId);
 				
 				rowsAffected = pst.executeUpdate();
 	
@@ -188,7 +177,7 @@ public class ParamBD {
 		}
 		if(rowsAffected > 0) {
 			System.out.println("Succès de l'inscription de l'utilisateur.");
-			return new Utilisateur(nom, prenom, email, mdp);
+			return new Utilisateur(nom, prenom, email, mdp, groupeId);
 		}
 		else {
 			System.out.println("Echèc de l'inscription de l'utilisateur");
@@ -258,21 +247,51 @@ public class ParamBD {
 		return idg;
 	}
 	
-	public static Document ajouterDocument(String nom, String groupe) throws IOException, FileNotFoundException {		
+	public static int getUserGroupeId(String email, String mdp) throws IOException, FileNotFoundException{
+		int idg = -1;
+		try {
+			Connection c = connecterBDD();
+			String sql = "SELECT ID, GroupeID FROM Users "
+					+ "WHERE Email = ? AND Mdp = ?;";
+			
+			PreparedStatement pst = c.prepareStatement(sql);
+			pst.setString(1, email);
+			pst.setString(2, mdp);
+			
+			ResultSet rs = pst.executeQuery();
+			if(rs.next()) {
+				idg = rs.getInt("GroupeID");
+			}	
+			rs.close();
+			pst.close();
+			c.close();
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}	
+		if(idg == -1) {
+			System.out.println("Aucun groupe correspondant à cet utilisateur.");
+		}
+		else {
+			System.out.println("GroupeID trouvé : "+idg);
+		}
+		return idg;
+	}
+	
+	public static Document ajouterDocument(String nom, int groupeId) throws IOException, FileNotFoundException {		
 		int rowsAffected = 0;
-		if(documentExists(nom, groupe)){
-			errMessage = "Document déjà existants !";
+		if(documentExists(nom)){
+			errMessage = "Un document du même nom existe déjà !";
 			return null;
 		}
 		else {
 			try {
 				Connection c = connecterBDD();
-				String sql = "INSERT INTO Documents (Nom, GroupeID) "
+				String sql = "INSERT INTO Documents (GroupeID, Nom) "
 							 +"VALUES(?, ?);";
 				
 				PreparedStatement pst = c.prepareStatement(sql);
-				pst.setString(1, nom); 
-				pst.setInt(2, getGroupeId(nom));
+				pst.setInt(1, groupeId); 
+				pst.setString(2, nom);
 				
 				rowsAffected = pst.executeUpdate();
 	
@@ -283,46 +302,110 @@ public class ParamBD {
 			}	
 		}
 		if(rowsAffected > 0) {
-			System.out.println("Succès de l'inscription de l'utilisateur.");
-			return new Document(nom, groupe);
+			System.out.println("Succès de l'ajout du document.");
+			return new Document(nom, groupeId);
 		}
 		else {
-			System.out.println("Echèc de l'inscription de l'utilisateur");
+			System.out.println("Echèc de l'ajout du document");
 			errMessage = "Les informations saisies sont incorrectes !";
 			return null;
 		}
 	}
 	
-	
-	public static void ajouterGroupe(String nom) throws IOException, FileNotFoundException {		
+	public static void modifierDocument(int id, String texte) throws IOException, FileNotFoundException {		
 		int rowsAffected = 0;
-		if(groupeExists(nom)){
-			return;
-		}
-		else {
-			try {
-				Connection c = connecterBDD();
-				String sql = "INSERT INTO Groupes (Nom) "
-							 +"VALUES(?);";
-				
-				PreparedStatement pst = c.prepareStatement(sql);
-				pst.setString(1, nom); 
-				
-				rowsAffected = pst.executeUpdate();
-	
-				pst.close();
-				c.close();
-			} catch (SQLException e) {
-				e.printStackTrace();
-			}	
-		}
+		try {
+			Connection c = connecterBDD();
+			String sql = "UPDATE Documents SET Texte = ? "
+						 +"WHERE ID = ?;";
+			
+			PreparedStatement pst = c.prepareStatement(sql);
+			pst.setString(1, texte); 
+			pst.setInt(2, id);
+			
+			rowsAffected = pst.executeUpdate();
+
+			pst.close();
+			c.close();
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}	
 		if(rowsAffected > 0) {
-			System.out.println("Succès de l'ajout du groupe.");
+			System.out.println("Document modifier avec succès.");
 		}
 		else {
-			System.out.println("Echèc de l'ajout du groupe.");
+			System.out.println("Echèc de modification du document");
 		}
 	}
+	
+	
+	public static String getTextDocument(int id) throws IOException, FileNotFoundException{
+		String texte = "";
+		try {
+			Connection c = connecterBDD();
+			String sql = "SELECT ID, Texte "
+					+ "FROM Documents "
+					+ "WHERE ID = ?;";
+			
+			PreparedStatement pst = c.prepareStatement(sql);
+			pst.setInt(1, id);
+			
+			ResultSet rs = pst.executeQuery();
+			if(rs.next()) {
+				texte = rs.getString("Texte");
+			}	
+			rs.close();
+			pst.close();
+			c.close();
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}	
+		if(texte != "" && texte != null) {
+			System.out.println("Texte trouvé avec succès.");
+		}
+		else {
+			System.out.println("Texte non trouvé.");
+		}
+		return texte;
+	}
+	
+	public static int ajouterGroupe(String nom) {		
+		int rowsAffected = 0;
+		int groupeId = -1;
+		
+		try {
+			if(groupeExists(nom)){
+				return groupeId;
+			}
+			else {
+				Connection c = connecterBDD();
+			    String sql = "INSERT INTO Groupes (Nom) VALUES (?)";
+
+			    PreparedStatement pst = c.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
+			    pst.setString(1, nom); 
+
+			    rowsAffected = pst.executeUpdate();
+			    if (rowsAffected > 0) {
+			        // Récupérer l'ID généré automatiquement
+			        ResultSet rs = pst.getGeneratedKeys();
+			        if (rs.next()) {
+			            groupeId = rs.getInt(1); // Récupérer l'ID du groupe
+			        }
+			    }
+
+			    pst.close();
+			    c.close();	
+			}
+		} catch (FileNotFoundException e) {
+			e.printStackTrace();
+		} catch (IOException e) {
+			e.printStackTrace();
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+		return groupeId;
+	}
+	
 	
 	public static void chargerGroupes() throws IOException {	
 		listeGroupes = new ArrayList<>();
@@ -353,6 +436,53 @@ public class ParamBD {
 		String res = !listeGroupes.isEmpty() ? "Liste de groupes chargée avec succés : "+listeGroupes.size() : "La liste de groupes est vide!";
 		System.out.println(res);
 	}
+	
+	public static void chargerDocuments() throws IOException {	
+		listeDocuments = new ArrayList<>();
+		try {
+			Connection c = connecterBDD();
+			String sql = "SELECT ID, GroupeID, Nom, DateCreation "
+					+ "FROM Documents;";
+			
+			PreparedStatement pst = c.prepareStatement(sql);
+			ResultSet rs = pst.executeQuery();
+			
+			int id, gId;
+			String nom;
+			Date d;
+			
+			while(rs.next()) {
+				 id = rs.getInt("ID");
+				 gId = rs.getInt("GroupeID"); 
+				 nom = rs.getString("Nom");
+				 Timestamp timestamp = rs.getTimestamp("DateCreation");
+				 Instant instant = timestamp.toInstant();
+				 d = Date.from(instant);
+
+				 listeDocuments.add(new Document(id, nom, gId, d));
+			}
+			rs.close();
+			pst.close();
+			c.close();
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+		
+		// afficher un message du résultat
+		String res = !listeDocuments.isEmpty() ? "Liste de documents chargée avec succés : "+listeDocuments.size() : "La liste de documents est vide!";
+		System.out.println(res);
+	}
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
 	
 	
 	
@@ -392,12 +522,12 @@ public class ParamBD {
 	
 	public int getUserID(String nom, String prenom, String mdp) {
 		try(Connection connexion = connecterBDD()){
-			String sql = "SELECT ID FROM User "
+			String sql = "SELECT ID FROM Users "
 					+ "WHERE Nom = ? AND Prenom = ? AND Mdp = ?;";
 			try(PreparedStatement ps = connexion.prepareStatement(sql)){
-				ps.setString(0, nom);
-				ps.setString(1, prenom);
-				ps.setString(2, mdp);
+				ps.setString(1, nom);
+				ps.setString(2, prenom);
+				ps.setString(3, mdp);
 				try(ResultSet rs = ps.executeQuery()){
 					if(rs.next()) {
 						return rs.getInt("ID");
@@ -416,6 +546,8 @@ public class ParamBD {
 		}
 		return -1;
 	}
+	
+	
 	
 	
 	public void creerDocument(int UserID, int UserGroupNumber) {

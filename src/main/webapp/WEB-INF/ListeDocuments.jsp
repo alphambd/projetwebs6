@@ -18,6 +18,12 @@
 <%@ taglib uri="http://java.sun.com/jsp/jstl/functions" prefix="fn" %>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/fmt" prefix="fmt" %>
 
+<% 
+	request.setAttribute("titre", "Liste Document");
+	//boolean erreur = (boolean) request.getAttribute("erreur");
+	boolean erreur = (request.getAttribute("erreur") != null) ? (boolean) request.getAttribute("erreur") : false;
+%>  
+
 <%-- Inclure le header --%>
 <%@ include file="Header.jsp" %>    
 	
@@ -34,13 +40,13 @@
 		<c:forEach var="d" items="${listeDocs}">
   			<tr>
   				<td>${d.nom}</td> 
-  				<td>${d.groupe}</td>  
+  				<td>${d.groupeId}</td>  
   				<td><fmt:formatDate value="${d.dateCreation}" pattern="dd-MM-yyyy HH:mm:ss"/></td>
   				  				
   				<%-- URL de Modification --%>
-  				<td>
+  				 <td>
   					<c:url var = "modUrl" value="/Document">
-  						<c:param name="date" value="${p.dateCreation.time}"/>
+  						<c:param name="docId" value="${d.id}"/>
   					</c:url>
   					<a href="${modUrl}">modifier</a>
   				</td>
@@ -48,15 +54,15 @@
   				<%-- URL de suppression --%>
   				<td>
   					<c:url var = "supUrl" value="/SupprimerDocument">
-  						<c:param name="date" value="${p.dateCreation.time}"/>
+  						<c:param name="" value=""/>
   					</c:url>
   					<a href="${supUrl}">supprimer</a>
   				</td>
+  				
   			</tr>
   		</c:forEach>
 		
 	</table>	
-  		
 
 
 <%@ include file="footer.html" %>  	

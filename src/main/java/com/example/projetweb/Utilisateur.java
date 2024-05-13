@@ -13,21 +13,24 @@ public class Utilisateur {
 	private String prenom;
 	private String email;
 	private String role;
-	private String mdp;
+	private String password;
 	private int id;
+	private int groupeId;
+	private String groupe;
 	
 	public Utilisateur() { }
 	
 	public Utilisateur(String ps, String mdp) {
 		this.email = ps;
-		this.mdp = mdp;
+		this.password = mdp;
 	}
 	
-	public Utilisateur(String n, String pn, String e, String pass) {
+	public Utilisateur(String n, String pn, String e, String pass, int idg) {
 		this.nom = n;
 		this.prenom = pn;
 		this.email = e;
-		this.mdp = pass;
+		this.password = pass;
+		this.groupeId = idg;
 	}
 	
 	public String getNom() {
@@ -69,54 +72,31 @@ public class Utilisateur {
 	public void setId(int id) {
 		this.id = id;
 	}
-	
-	// Vérifie si les infos du user sont valides, si oui l'ajoute dans la BD
-	public static boolean isValid(String n, String pn, String ps, String e, String pass){
-		if(n.length() >= 2 && pn.length() >= 2 && ps.length() >= 2 && e.length() >= 10 && pass.length() >= 2) {
-			return true;
-		}
-		
-		return false;
+
+	public String getPassword() {
+		return password;
+	}
+
+	public void setPassword(String password) {
+		this.password = password;
+	}
+
+	public int getGroupeId() {
+		return groupeId;
+	}
+
+	public void setGroupeId(int groupeId) {
+		this.groupeId = groupeId;
+	}
+
+	public String getGroupe() {
+		return groupe;
+	}
+
+	public void setGroupe(String groupe) {
+		this.groupe = groupe;
 	}
 	
-	// vérifie si le user existe dans BD
-	public static boolean authentifier(String e, String pass){
-		if(e.length() >= 2 && pass.length() >= 2) {
-			return true;
-		}
-		
-		return false;
-	}
-	/*
-	public static int authentifier(String p, String mdp) throws IOException, FileNotFoundException{
-		int idu = -1;
-		try {
-			Connection c = DriverManager.getConnection(bdUrl, bdLogin, bdPassword);
-			String sql = "SELECT ID, Pseudo "
-					+ "FROM user "
-					+ "WHERE pseudo = ? "
-					+ "AND mdp = ?;";
-			
-			PreparedStatement pst = c.prepareStatement(sql);
-			pst.setString(1, p);
-			pst.setString(2, mdp);
-			
-			ResultSet rs = pst.executeQuery();
-			if(rs.next()) {
-				idu = rs.getInt("id");
-			}	
-			rs.close();
-			pst.close();
-			c.close();
-		} catch (SQLException e) {
-			e.printStackTrace();
-		}	
-		if(idu == -1) {
-			System.out.println("Aucun utilisateur correspondant.");
-		}
-		else {
-			System.out.println("Utilisateur trouvé.");
-		}
-		return idu;
-	}*/
+	
+	
 }

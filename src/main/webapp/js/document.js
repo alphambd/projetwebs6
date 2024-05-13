@@ -119,6 +119,9 @@ window.onload = initializer();
 
 
 
+
+
+
 /*
 ----------------------- Notes Clock -----------------------
 localStorage        // est un obj js, stock des données sous forme de clé-val

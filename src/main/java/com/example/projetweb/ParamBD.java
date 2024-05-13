@@ -6,6 +6,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.util.ArrayList;
 
 import jakarta.servlet.ServletContext;
 
@@ -43,7 +44,7 @@ public class ParamBD {
 		connexion.close();
 	}
 	
-	public void creerNouveauUser(String nom, String prenom, String pseudo, String mdp, String role) throws SQLException {
+	public void creerNouveauUser(String nom, String prenom, String pseudo, String mdp, String role) {
 		try (Connection connexion = connecterBDD()){
 			String sql = "INSERT INTO User"
 					+ "VALUES (NULL, ?, ?, ?, ?, ?)"
@@ -122,52 +123,15 @@ public class ParamBD {
 	
 	public void creerDocument(int UserID, int UserGroupNumber) {
 		try(Connection connexion = connecterBDD()){
-			int idMessage = -1;
-			int idListMessage = -1;
 			int idChat = -1;
 			int idText = -1;
 			
 			// Création Message
-			String sql = "INSERT INTO Message VALUES (NULL, NULL, ?);";
+			String sql = "INSERT INTO Chat VALUES (NULL, NULL, ?, ?);";
 			try(PreparedStatement ps = connexion.prepareStatement(sql)){
 				// Insertion et ajout des valeurs
 				ps.setInt(0, UserID);
-				ps.executeUpdate();
-				// Récupération de l'ID
-				try(ResultSet rs = ps.executeQuery("SELECT LAST_INSERT_ID()")){
-					if(rs.next()) {
-						idMessage = rs.getInt(1);
-					}
-					rs.close();
-				}
-				ps.close();
-			}catch(SQLException e) {
-				System.out.println("Err préparation du statement dans creerDocument : " + e.getMessage());
-			}
-			
-			// Création listMessage
-			sql = "INSERT INTO ListMesage VALUES (NULL, ?);";
-			try(PreparedStatement ps = connexion.prepareStatement(sql)){
-				// Insertion et ajout des valeurs
-				ps.setInt(0, idMessage);
-				ps.executeUpdate();
-				// Récupération de l'ID
-				try(ResultSet rs = ps.executeQuery("SELECT LAST_INSERT_ID()")){
-					if(rs.next()) {
-						idListMessage = rs.getInt(1);
-					}
-					rs.close();
-				}
-				ps.close();
-			}catch(SQLException e) {
-				System.out.println("Err préparation du statement dans creerDocument : " + e.getMessage());
-			}
-			
-			// Création Chat
-			sql = "INSERT INTO Chat VALUES (NULL, ?);";
-			try(PreparedStatement ps = connexion.prepareStatement(sql)){
-				// Insertion et ajout de valeurs
-				ps.setInt(0, idListMessage);
+				ps.setInt(1, UserGroupNumber);
 				ps.executeUpdate();
 				// Récupération de l'ID
 				try(ResultSet rs = ps.executeQuery("SELECT LAST_INSERT_ID()")){
@@ -178,8 +142,9 @@ public class ParamBD {
 				}
 				ps.close();
 			}catch(SQLException e) {
-				System.out.println("Err préparation statement dans creerDocument : " + e.getMessage());
+				System.out.println("Err préparation du statement dans creerDocument : " + e.getMessage());
 			}
+			
 			
 			// Création du textID
 			sql = "INSERT INTO Text VALUES (NULL, NULL)";
@@ -212,6 +177,87 @@ public class ParamBD {
 			connexion.close();
 		}catch(SQLException e) {
 			System.out.println("Err connection BDD dans creerDocument : " + e.getMessage());
+		}
+	}
+	
+	
+	public void posterMessage(String message, int DocumentID) {
+
+		try(Connection connexion = connecterBDD()){
+			int idOwner = -1;
+			int idGroup = -1;
+			String sql = "SELECT UsersID, OwnerID FROM Document "
+					+ "WHERE ID = ?;";
+			try(PreparedStatement ps = connexion.prepareStatement(sql)){
+				ps.setInt(0, DocumentID);
+				ResultSet rs = ps.executeQuery();
+				if(rs.next()) {
+					idGroup = rs.getInt("UsersID");
+					idOwner = rs.getInt("OwnerID");
+				}
+				ps.close();
+			}catch(SQLException e) {
+				System.out.println("Err préparation du statement pour message dans le chat : " + e.getMessage());			
+			}
+			
+			sql = "INSERT INTO Chat VALUES "
+					+ "(NULL, ?, ?, ?)";
+			try(PreparedStatement ps = connexion.prepareStatement(sql)){
+				ps.setString(0, message);
+				ps.setInt(1, idOwner);
+				ps.setInt(2, idGroup);
+				ps.executeUpdate();
+				ps.close();
+			}catch(SQLException e) {
+				System.out.println("Err préparation de statement pour stockage de message : " + e.getMessage());
+			}
+			
+		connexion.close();
+		}catch(SQLException e) {
+			System.out.println("Err connexion BDD : " + e.getMessage());
+		}
+		
+	}
+	
+	
+	public void recupererMessages(int documentID) {
+		
+		try(Connection connexion = connecterBDD()){
+			int idOwner = -1;
+			int idGroup = -1;
+			String sql = "SELECT UsersID, OwnerID FROM Document "
+					+ "WHERE ID = ?;";
+			try(PreparedStatement ps = connexion.prepareStatement(sql)){
+				ps.setInt(0, documentID);
+				ResultSet rs = ps.executeQuery();
+				if(rs.next()) {
+					idGroup = rs.getInt("UsersID");
+					idOwner = rs.getInt("OwnerID");
+				}
+				ps.close();
+			}catch(SQLException e) {
+				System.out.println("Err préparation du statement pour message dans le chat : " + e.getMessage());			
+			}
+		
+			ArrayList<String> messages = new ArrayList<>();
+			sql = "SELECT Content FROM Chat "
+					+ "WHERE OwnerID = ? AND GroupID = ?;";
+			try(PreparedStatement ps = connexion.prepareStatement(sql)){
+				ps.setInt(0, idOwner);
+				ps.setInt(1, idGroup);
+				ResultSet rs = ps.executeQuery();
+				while(rs.next()) {
+					String contenuMessage = rs.getString("Content");
+					System.out.println("Message récupéré : " + contenuMessage);
+					messages.add(contenuMessage);
+				}
+				ps.close();
+			}catch(SQLException e) {
+				System.out.println("Err préparation du statement pour récup les messages dans le chat : " + e.getMessage());			
+			}
+		connexion.close();
+		}catch(SQLException e) {
+			System.out.println("Err connexion BDD dans recuperer message" + e.getMessage());
 		}
 	}
 

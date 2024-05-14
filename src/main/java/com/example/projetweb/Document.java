@@ -4,20 +4,33 @@ import java.util.Date;
 
 public class Document {
 	private int id;
-	private int idGroupe;
+	private int groupeId;
+	private String groupe;
+	private int chatId;
 	private String nom;
 	private Date dateCreation;
-	private String contenu;
+	private String texte;
 	
 	public Document() {}
 	
-	public Document(int idg, String n, String c) {
-		this.idGroupe = idg;
+	public Document(String n) { 
 		this.nom = n;
 		this.dateCreation = new Date();
-		this.contenu = c;
 	}
-
+	
+	public Document(String n, int gId) { 
+		this.nom = n;
+		this.groupeId = gId;
+		this.dateCreation = new Date();
+	}
+	
+	public Document(int i, String n, int gId, Date d) {
+		this.id = i;
+		this.nom = n;
+		this.groupeId = gId;
+		this.dateCreation = d;
+	}
+	
 	public int getId() {
 		return id;
 	}
@@ -25,13 +38,13 @@ public class Document {
 	public void setId(int id) {
 		this.id = id;
 	}
-
-	public int getIdGroupe() {
-		return idGroupe;
+	
+	public int getChatId() {
+		return chatId;
 	}
 
-	public void setIdGroupe(int id_groupe) {
-		this.idGroupe = id_groupe;
+	public void setChatId(int chatId) {
+		this.chatId = chatId;
 	}
 
 	public String getNom() {
@@ -46,29 +59,31 @@ public class Document {
 		return dateCreation;
 	}
 
-	public void setDateCreation(Date date_c) {
-		this.dateCreation = date_c;
+	public void setDateCreation(Date dateCreation) {
+		this.dateCreation = dateCreation;
 	}
 
-	public String getContenu() {
-		return contenu;
+	public String getTexte() {
+		return texte;
 	}
 
-	public void setContenu(String contenu) {
-		this.contenu = contenu;
+	public String getGroupe() {
+		return groupe;
 	}
-	
-	// Envoie un message
-	public void envoyerMessage() {
-		
+
+	public void setGroupe(String groupe) {
+		this.groupe = groupe;
 	}
-	
-	// Pour recevoir un message
-	public void recevoirMessage() {
-		
+
+	public void setTexte(String t) {
+		this.texte = t;
 	}
-	
-	public static void ajouterDocument(Document d) {
-		
+
+	public int getGroupeId() {
+		return groupeId;
+	}
+
+	public void setGroupeId(int groupeId) {
+		this.groupeId = groupeId;
 	}
 }

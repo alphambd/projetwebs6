@@ -14,6 +14,17 @@ import jakarta.servlet.http.HttpSession;
 public class Inscription extends HttpServlet {
 	private static final long serialVersionUID = 1L;
 	
+	public void init() {
+    	ParamBD.init(this.getServletContext());
+
+    	// On charge les groupes
+    	try {
+			ParamBD.chargerGroupes();
+		} catch (IOException e) {
+			e.printStackTrace();
+		}
+    }
+
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		request.setAttribute("contextPath", request.getContextPath());
 		HttpSession session = request.getSession();
@@ -22,7 +33,8 @@ public class Inscription extends HttpServlet {
 		// s'il ne s'est pas inscrit, on le rédirige vers l'inscription
 		if (u == null) {
 			request.setAttribute("erreur", false);
-			request.getRequestDispatcher("Inscription.jsp").forward(request, response);
+			session.setAttribute("listeGroupes", ParamBD.listeGroupes);
+			request.getRequestDispatcher("WEB-INF/Inscription.jsp").forward(request, response);
 		}
 		// s'il est déjà inscrit ? rediriger vers Accueil
 		else {
@@ -31,30 +43,44 @@ public class Inscription extends HttpServlet {
 	}
 	
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		HttpSession session = request.getSession();
+
 		// récupération champs formulaire
-		String nom = "nom";
-		String prenom = "prenom";
-		String pseudo = request.getParameter("pseudo");
+		String nom = request.getParameter("nom");
+		String prenom = request.getParameter("prenom");
 		String email = request.getParameter("email");
 		String mdp = request.getParameter("mdp");
-		
+		String groupe = request.getParameter("groupe");
+
 		String errMessage;
 		
 		// authentification 
-		boolean userValid = Utilisateur.isValid(nom, prenom, pseudo, email, mdp);
-		if(!userValid) {
-			errMessage = "Les informations saisie sont incorrectes !";
-			
-			request.setAttribute("erreur", true);
-			request.setAttribute("errMessage", errMessage);
-			request.getRequestDispatcher("Inscription.jsp").forward(request, response);
+		int groupeId = ParamBD.ajouterGroupe(groupe);
+		Utilisateur u = null;
+
+		// Si le groupe n'existe pas, on le créé
+		if(groupeId != -1) {
+			u = ParamBD.ajouterUtilisateur(nom, prenom, email, mdp, groupeId);
+			if(u == null) {
+				request.setAttribute("erreur", true);
+				request.setAttribute("errMessage", ParamBD.errMessage);
+				session.setAttribute("listeGroupes", ParamBD.listeGroupes);
+				request.getRequestDispatcher("WEB-INF/Inscription.jsp").forward(request, response);
+			}
+			else {
+				ParamBD.chargerGroupes();
+			}
 		}
-		else {
-			Utilisateur u = new Utilisateur(nom, prenom, pseudo, email, mdp);
-			HttpSession session = request.getSession();
-			
+		// Si le groupe existe déjà, on récupère son id
+		else if(ParamBD.groupeExists(groupe)) {
+			u = ParamBD.ajouterUtilisateur(nom, prenom, email, mdp, ParamBD.getGroupeId(groupe));
+		}
+
+		// Si l'utilisateur existe, on l'ajoute à la session
+		if(u != null) {
 			session.setAttribute("erreur", false);
-			session.setAttribute("utilisateur", u); 
+			session.setAttribute("listeGroupes", ParamBD.listeGroupes);
+			session.setAttribute("utilisateur", u);
 			response.sendRedirect(request.getContextPath() + "/Accueil");
 		}
 	}

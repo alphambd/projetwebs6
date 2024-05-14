@@ -10,9 +10,10 @@
 <%@ taglib uri="http://java.sun.com/jsp/jstl/functions" prefix="fn" %>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/fmt" prefix="fmt" %>
 
-<%
-    request.setAttribute("titre", "Liste de tâches");
-    boolean erreur = (request.getAttribute("erreur") != null) ? (boolean) request.getAttribute("erreur") : false;
+<% 
+	request.setAttribute("titre", "Liste Document");
+	//boolean erreur = (boolean) request.getAttribute("erreur");
+	boolean erreur = (request.getAttribute("erreur") != null) ? (boolean) request.getAttribute("erreur") : false;
 %>
 
 <div class="d-flex justify-content-between">

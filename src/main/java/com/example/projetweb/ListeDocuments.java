@@ -16,21 +16,24 @@ import jakarta.servlet.http.HttpSession;
 public class ListeDocuments extends HttpServlet {
 	
 	private static final long serialVersionUID = 1L;
-	public ArrayList<Document> listeDocs = new ArrayList<>();
 	
-	public ListeDocuments() {
-		super();
-		for(int i = 0; i<5; i++) {
-			listeDocs.add(new Document(i, "Document"+i, "Contenu document"+i));
+	public void init() {
+    	ParamBD.init(this.getServletContext());
+    	
+    	// On charge les documents
+    	try {
+			ParamBD.chargerDocuments();
+		} catch (IOException e) {
+			e.printStackTrace();
 		}
-	}
+    }
 	
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		HttpSession session = request.getSession();
 		Utilisateur u = (Utilisateur) session.getAttribute("utilisateur");
 		if(u != null) {
-			session.setAttribute("listeDocs", listeDocs);
-			RequestDispatcher rd = request.getRequestDispatcher("ListeDocuments.jsp");
+			session.setAttribute("listeDocs", ParamBD.listeDocuments);
+			RequestDispatcher rd = request.getRequestDispatcher("WEB-INF/ListeDocuments.jsp");
 			rd.forward(request, response);
 		}
 		else {

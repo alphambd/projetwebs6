@@ -1,14 +1,12 @@
-<%--@ include file="base.jsp" --%>
+<%@ include file="Base.jsp" %>
 
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
 <% 
 	request.setAttribute("titre", "AjouterDocument");
-	//boolean erreur = (boolean) request.getAttribute("erreur");
 	boolean erreur = (request.getAttribute("erreur") != null) ? (boolean) request.getAttribute("erreur") : false;
 %>    
-<%@ include file="Header.jsp" %>    
-  <div class="columns is-centered mt-4 mr-4 ml-4"> 
+  <div class="columns is-centered mt-4 mr-4 ml-4">
     <div class="column is-half">
 	  <div class="block">
 <%

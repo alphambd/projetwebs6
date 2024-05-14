@@ -1,37 +1,18 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
-    pageEncoding="UTF-8"%>
+         pageEncoding="UTF-8" %>
 <%@ page import="com.example.projetweb.Utilisateur" %>
-
+<%@ include file="Base.jsp" %>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %> 
 <%
 	Utilisateur u = (Utilisateur) session.getAttribute("utilisateur");
 %>
-<!DOCTYPE html>
-<html>
-  <head>
-    <meta charset="UTF-8">
-    <title>Document<%--= request.getAttribute("titre") --%></title>
-    <link rel="stylesheet" href="css/document.css">
-  </head>
-  <body>
-    <%-- 
-    <nav class="navbar" role="navigation" aria-label="main navigation">
-	  <div class="navbar-brand">
-	    <h1 class="title is-4">
-	      <a class="navbar-item" href="">Document editor</a>
-		</h1>
-	  </div>
-	  <div class="navbar-menu">
-	    <div class="navbar-start">
-		  <a class="navbar-item" href="ListeDocuments">liste</a>
-		  <a class="navbar-item" href="AjouterDocument">ajouter</a>
-		</div>
-		<div class="navbar-end">
-<%		
+
+
+<%
 		if(u != null) {
 %>			
 		  <div class="navbar-item has-background-primary-light has-text-primary">
-		    <p><%= u.getPseudo() %></p>
+		    <p><%= u.getPrenom() %></p>
 		  </div>
 <%		  
 		}
@@ -232,4 +213,3 @@
 	connectToWebsocket();    
 
 
-<%@ include file="footer.html" %>  	

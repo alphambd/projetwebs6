@@ -26,7 +26,7 @@ public class Accueil extends HttpServlet {
         request.setAttribute("contextPath", request.getContextPath());
 
         request.setAttribute("erreur", false);
-        request.getRequestDispatcher("WEB-INF/Accueil.jsp").forward(request, response);
+        request.getRequestDispatcher("Accueil.jsp").forward(request, response);
 
     }
 

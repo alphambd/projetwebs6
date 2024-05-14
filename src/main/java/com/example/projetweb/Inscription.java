@@ -34,7 +34,7 @@ public class Inscription extends HttpServlet {
 		if (u == null) {
 			request.setAttribute("erreur", false);
 			session.setAttribute("listeGroupes", ParamBD.listeGroupes);
-			request.getRequestDispatcher("WEB-INF/Inscription.jsp").forward(request, response);
+			request.getRequestDispatcher("Inscription.jsp").forward(request, response);
 		}
 		// s'il est déjà inscrit ? rediriger vers Accueil
 		else {
@@ -65,7 +65,7 @@ public class Inscription extends HttpServlet {
 				request.setAttribute("erreur", true);
 				request.setAttribute("errMessage", ParamBD.errMessage);
 				session.setAttribute("listeGroupes", ParamBD.listeGroupes);
-				request.getRequestDispatcher("WEB-INF/Inscription.jsp").forward(request, response);
+				request.getRequestDispatcher("Inscription.jsp").forward(request, response);
 			}
 			else {
 				ParamBD.chargerGroupes();

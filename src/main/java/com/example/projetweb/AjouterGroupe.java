@@ -25,7 +25,7 @@ public class AjouterGroupe extends HttpServlet {
 		if(u != null) {
 			request.setAttribute("erreur", false);
 			
-			request.getRequestDispatcher("WEB-INF/AjouterDocument.jsp").forward(request, response);
+			request.getRequestDispatcher("AjouterDocument.jsp").forward(request, response);
 		}
 		else {
 			response.sendRedirect("Accueil");
@@ -49,7 +49,7 @@ public class AjouterGroupe extends HttpServlet {
 				
 				request.setAttribute("erreur", true);
 				request.setAttribute("errMessage", errMessage);
-				request.getRequestDispatcher("WEB-INF/AjouterTache.jsp").forward(request, response);
+				request.getRequestDispatcher("AjouterTache.jsp").forward(request, response);
 			}
 			// Si tous les champs sont rempli
 			else { 

@@ -31,7 +31,7 @@ public class DocumentServlet extends HttpServlet {
 			//request.setAttribute("erreur", false);
 			session.setAttribute("docId", id);
 			session.setAttribute("docText", ParamBD.getTextDocument(id));
-			request.getRequestDispatcher("/WEB-INF/Document.jsp").forward(request, response);
+			request.getRequestDispatcher("Document.jsp").forward(request, response);
 		}
 		else {
 			response.sendRedirect(request.getContextPath() + "/Accueil");

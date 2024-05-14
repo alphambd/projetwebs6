@@ -33,7 +33,7 @@ public class ListeDocuments extends HttpServlet {
 		Utilisateur u = (Utilisateur) session.getAttribute("utilisateur");
 		if(u != null) {
 			session.setAttribute("listeDocs", ParamBD.listeDocuments);
-			RequestDispatcher rd = request.getRequestDispatcher("WEB-INF/ListeDocuments.jsp");
+			RequestDispatcher rd = request.getRequestDispatcher("ListeDocuments.jsp");
 			rd.forward(request, response);
 		}
 		else {

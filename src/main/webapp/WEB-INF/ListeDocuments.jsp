@@ -35,6 +35,7 @@
 			<th>Date création</th>
 			<th>Modifier</th>
 			<th>Supprimer</th>
+			<th>Télécharger</th>
 		</tr>
 		 
 		<c:forEach var="d" items="${listeDocs}">
@@ -59,10 +60,17 @@
   					<a href="${supUrl}">supprimer</a>
   				</td>
   				
+  				<%-- Téléchargement du document --%>
+  				<td>
+  					 <a href="javascript:void(0);" onclick="downloadText('${d.id}', '<c:out value="${d.texte}" escapeXml="true"/>')">télécharger</a>
+  				</td>
+  				
   			</tr>
   		</c:forEach>
 		
 	</table>	
-
-
+	DTEXT : ${d.texte}
+	<%-- Script de téléchargement --%>
+	<script src="js/download.js"></script>
+	
 <%@ include file="footer.html" %>  	

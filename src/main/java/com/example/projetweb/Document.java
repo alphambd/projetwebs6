@@ -24,9 +24,10 @@ public class Document {
 		this.dateCreation = new Date();
 	}
 	
-	public Document(int i, String n, int gId, Date d) {
+	public Document(int i, String n, String t, int gId, Date d) {
 		this.id = i;
 		this.nom = n;
+		this.texte = t;
 		this.groupeId = gId;
 		this.dateCreation = d;
 	}

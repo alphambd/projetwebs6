@@ -441,25 +441,26 @@ public class UtilitaireBD {
 		listeDocuments = new ArrayList<>();
 		try {
 			Connection c = connecterBDD();
-			String sql = "SELECT ID, GroupeID, Nom, DateCreation "
+			String sql = "SELECT ID, GroupeID, Nom, Texte, DateCreation "
 					+ "FROM Documents;";
 			
 			PreparedStatement pst = c.prepareStatement(sql);
 			ResultSet rs = pst.executeQuery();
 			
 			int id, gId;
-			String nom;
+			String nom, texte;
 			Date d;
 			
 			while(rs.next()) {
 				 id = rs.getInt("ID");
 				 gId = rs.getInt("GroupeID"); 
 				 nom = rs.getString("Nom");
+				 texte = rs.getString("Texte") != null ? rs.getString("Texte") : "";
 				 Timestamp timestamp = rs.getTimestamp("DateCreation");
 				 Instant instant = timestamp.toInstant();
 				 d = Date.from(instant);
 
-				 listeDocuments.add(new Document(id, nom, gId, d));
+				 listeDocuments.add(new Document(id, nom, texte, gId, d));
 			}
 			rs.close();
 			pst.close();

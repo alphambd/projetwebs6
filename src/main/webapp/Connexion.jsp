@@ -7,7 +7,7 @@
     boolean erreur = request.getAttribute("erreur") != null && (boolean) request.getAttribute("erreur");
 %>
 <div class="container encart bg-white ">
-    <form class="h-100" method="post" action="">
+    <form class="h-100" method="post" action="ListeDocuments">
         <div class="h-50 col-8 mx-auto">
             <div class="row pad-top-100">
                 <div class="col">

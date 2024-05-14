@@ -30,7 +30,7 @@ public class DocumentServlet extends HttpServlet {
 				
 				session.setAttribute("docId", id);
 				session.setAttribute("docText", UtilitaireBD.getTextDocument(id)); // on envoie le texte de la BD
-				request.getRequestDispatcher("/WEB-INF/Document.jsp").forward(request, response);
+				request.getRequestDispatcher("/WEB-INFDocument.jsp").forward(request, response);
 			}
 		}
 		else {

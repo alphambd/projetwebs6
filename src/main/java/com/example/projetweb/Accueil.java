@@ -16,26 +16,22 @@ public class Accueil extends HttpServlet {
 
 	public void init() {
 		UtilitaireBD.init(this.getServletContext());
-
-		// On charge les groupes
-		try {
-			UtilitaireBD.chargerGroupes();
-		} catch (IOException e) {
-			e.printStackTrace();
-		}
 	}
 
 	protected void doGet(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
 		request.setAttribute("contextPath", request.getContextPath());
 		HttpSession session = request.getSession();
-		session.setAttribute("listeGroupes", UtilitaireBD.listeGroupes);
+		
 		Utilisateur u = (Utilisateur) session.getAttribute("utilisateur");
 
 		if (u == null) {
 			request.setAttribute("erreur", false);
 			request.getRequestDispatcher("Accueil.jsp").forward(request, response);
 		} else {
+			// on charge la liste de groupe
+			UtilitaireBD.chargerGroupes();
+			session.setAttribute("listeGroupes", UtilitaireBD.listeGroupes);
 			response.sendRedirect(request.getContextPath() + "/ListeDocuments");
 		}
 	}
@@ -52,8 +48,7 @@ public class Accueil extends HttpServlet {
 		// authentification
 		int idu = UtilitaireBD.authentifier(email, mdp);
 		if (idu == -1) {
-			errMessage = "Cet utilisateur n'est pas reconnu, veillez vous inscrire d'abord !"; // ? mettre le lien
-																								// d'insc.
+			errMessage = "Cet utilisateur n'est pas reconnu, veillez vous inscrire d'abord !"; 
 			request.setAttribute("erreur", true);
 			request.setAttribute("errMessage", errMessage);
 			request.getRequestDispatcher("Accueil.jsp").forward(request, response);

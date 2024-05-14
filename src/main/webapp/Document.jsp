@@ -1,10 +1,7 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
 <%@ page import="com.example.projetweb.Utilisateur" %>
-
-<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %> 
-
-
+<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
 <%@ include file="Base.jsp" %>	
 <%
 	Utilisateur u = (Utilisateur) session.getAttribute("utilisateur");
@@ -13,6 +10,39 @@
 	    docText = ""; // Par défaut, définissez une chaîne vide si docText est nul
 	}
 %>	
+
+<%--
+
+<%
+		if(u != null) {
+%>			
+		  <div class="navbar-item has-background-primary-light has-text-primary">
+		    <p><%= u.getPrenom() %></p>
+		  </div>
+<%		  
+		}
+%>
+		  <div class="navbar-item">
+		    <div class="buttons">
+<%
+			if(u == null) {
+%>				
+			  <a class="button is-primary" href="Accueil">Se connecter</a><br>
+		  	  <a class="button is-primary" href="Inscription">S'inscrire</a>
+<%
+			}
+			else {
+%>			  
+			  <a class="button is-primary" href="ListeDocuments">Enregistrer</a>
+<%
+			}
+%>			 			
+			</div>
+		  </div>
+		</div>
+	  </div>
+	</nav>
+  --%>	
     <div class="container">
       <div class="options">
         <!-- Text Format --> 
@@ -245,5 +275,4 @@
         }
         connectToWebsocket();
     </script>
-    
     

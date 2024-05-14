@@ -12,56 +12,74 @@
 
 <% 
 	request.setAttribute("titre", "Liste Document");
-	//boolean erreur = (boolean) request.getAttribute("erreur");
 	boolean erreur = (request.getAttribute("erreur") != null) ? (boolean) request.getAttribute("erreur") : false;
 %>
 
-<%-- Inclure le header --%>
-<%@ include file="Header.jsp" %>    
-	
-	
-	<table class="table is-striped">
-		<tr>
-			<th>Nom</th>
-			<th>Groupe</th>
-			<th>Date création</th>
-			<th>Modifier</th>
-			<th>Supprimer</th>
-			<th>Télécharger</th>
-		</tr>
-		 
-		<c:forEach var="d" items="${listeDocs}">
-  			<tr>
-  				<td>${d.nom}</td> 
-  				<td>${d.groupeId}</td>  
-  				<td><fmt:formatDate value="${d.dateCreation}" pattern="dd-MM-yyyy HH:mm:ss"/></td>
-  				  				
-  				<%-- URL de Modification --%>
-  				 <td>
-  					<c:url var = "modUrl" value="/Document">
-  						<c:param name="docId" value="${d.id}"/>
-  					</c:url>
-  					<a href="${modUrl}">modifier</a>
-  				</td>
-  				
-  				<%-- URL de suppression --%>
-  				<td>
-  					<c:url var = "supUrl" value="/SupprimerDocument">
-  						<c:param name="docId" value="${d.id}"/>
-  					</c:url>
-  					<a href="${supUrl}">supprimer</a>
-  				</td>
-  				
-  				<%-- Téléchargement du document --%>
-  				<td>
-  					 <a href="javascript:void(0);" onclick="downloadText('${d.id}', '<c:out value="${d.texte}" escapeXml="true"/>')">télécharger</a>
-  				</td>
-  				
-  			</tr>
-  		</c:forEach>
-		
-	</table>	
-	DTEXT : ${d.texte}
-	<%-- Script de téléchargement --%>
-	<script src="js/download.js"></script>
-	
+<div class="d-flex justify-content-between">
+    <div class="titre-documents">
+        <span class="fs-35 color-secondary">Mes documents</span>
+    </div>
+    <a href="AjouterDocument">
+        <button class="button-nouveau-document bg-primary bold">Nouveau</button>
+    </a>
+</div>
+<div class="document-container">
+
+    <c:forEach var="d" items="${listeDocs}">
+        <div class="document">
+            <div class="document-info h-75">
+                <p class="pt-1 fs-33 bold"> ${d.nom}</p>
+                <p class="fs-25">Créé le :<br> <fmt:formatDate value="${d.dateCreation}"
+                                                           pattern="dd-MM-yyyy à HH:mm:ss"/></p>
+            </div>
+            <div class="document-actions">
+                    <%-- URL de Modification --%>
+                <c:url var="modUrl" value="/ModifierDocument">
+                    <c:param name="date" value="${p.dateCreation.time}"/>
+                </c:url>
+                <a class="" href="${modUrl}">
+                    <button class="button-document bg-primary border-0">Modifier</button>
+                </a>
+                    <%-- URL de suppression --%>
+                <c:url var="supUrl" value="/SupprimerDocument">
+                    <c:param name="date" value="${p.dateCreation.time}"/>
+                </c:url>
+                <a class="" href="${supUrl}">
+                    <button class="button-document bg-danger border-0">Supprimer</button>
+                </a>
+            </div>
+        </div>
+    </c:forEach>
+</div>
+
+<div class="titre-documents">
+    <span class="fs-35 color-secondary">Documents partagés</span>
+</div>
+<div class="document-container">
+    <c:forEach var="d" items="${listeDocs}">
+        <div class="document">
+            <div class="document-info h-75">
+                <p class="pt-1 fs-33 bold">${d.nom}</p>
+                <p class="fs-22">Créé le : <fmt:formatDate value="${d.dateCreation}"
+                                                           pattern="dd-MM-yyyy à HH:mm:ss"/></p>
+                <p class="fs-25">Propriétaire : d.owner</p>
+            </div>
+            <div class="document-actions">
+                    <%-- URL de Modification --%>
+                <c:url var="modUrl" value="/ModifierDocument">
+                    <c:param name="date" value="${p.dateCreation.time}"/>
+                </c:url>
+                <a class="" href="${modUrl}">
+                    <button class="button-document bg-primary border-0">Modifier</button>
+                </a>
+                    <%-- URL de suppression --%>
+                <c:url var="supUrl" value="/SupprimerDocument">
+                    <c:param name="date" value="${p.dateCreation.time}"/>
+                </c:url>
+                <a class="" href="${supUrl}">
+                    <button class="button-document bg-danger border-0">Supprimer</button>
+                </a>
+            </div>
+        </div>
+    </c:forEach>
+</div>

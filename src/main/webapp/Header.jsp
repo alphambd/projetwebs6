@@ -2,7 +2,7 @@
          pageEncoding="UTF-8" %>
 <%@ page import="com.example.projetweb.Utilisateur" %>
 
-<link rel="stylesheet" type="text/css" href="../style/header.css">
+<link rel="stylesheet" type="text/css" href="style/header.css">
 
 <%
     Utilisateur u = (Utilisateur) session.getAttribute("utilisateur");

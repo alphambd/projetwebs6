@@ -67,10 +67,8 @@
                     </div>
                 </div>
             </div>
-            <div class="field">
                 <label for="groupe" class="label">Groupe</label>
 
-                <div class="control">
                     <input type="radio" id="choix-liste-groupes" name="groupe" value="existant" checked onchange="toggleGroupe()">
                     <label for="choix-liste-groupes">Groupes existants </label>
                     <select id="liste-groupes">
@@ -103,7 +101,7 @@
             }
         %>
         <div class="d-flex justify-content-center pad-top-160">
-            <button class="button3 bg-primary border-0">S'inscrire</button>
+            <button class="button3 bg-primary border-0" onclick="validerGroupe()">S'inscrire</button>
         </div>
     </form>
 </div>

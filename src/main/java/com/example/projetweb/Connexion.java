@@ -36,14 +36,18 @@ public class Connexion extends HttpServlet {
 		String errMessage;
 
 		// authentification
-		boolean userValid = Utilisateur.authentifier(email, mdp);
-		if (!userValid) {
+		int idu = ParamBD.authentifier(email, mdp);
+		if(idu == -1) {
 			errMessage = "Cet utilisateur n'est pas reconnu, veillez vous inscrire d'abord !";
 			request.setAttribute("erreur", true);
 			request.setAttribute("errMessage", errMessage);
 			request.getRequestDispatcher("Connexion.jsp").forward(request, response);
 		} else {
-			session.setAttribute("utilisateur", new Utilisateur(email, mdp));
+			Utilisateur u = new Utilisateur (email, mdp);
+			u.setPrenom(ParamBD.getPrenomByEmail(email));
+			session.setAttribute("listeGroupes", ParamBD.listeGroupes);
+			session.setAttribute("utilisateur", u);
+
 			response.sendRedirect(request.getContextPath() + "/Accueil");
 
 		}

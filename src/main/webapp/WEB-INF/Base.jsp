@@ -14,11 +14,11 @@
     <%-- css pour bootstrap --%>
     <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
     <%--  --%>
-    <link rel="stylesheet" type="text/css" href="style/base.css">
-    <link rel="stylesheet" type="text/css" href="style/colors.css">
-    <link rel="stylesheet" type="text/css" href="style/button.css">
-    <link rel="stylesheet" type="text/css" href="style/padding.css">
-    <link rel="stylesheet" type="text/css" href="style/fontSize.css">
+    <link rel="stylesheet" type="text/css" href="../style/base.css">
+    <link rel="stylesheet" type="text/css" href="../style/colors.css">
+    <link rel="stylesheet" type="text/css" href="../style/button.css">
+    <link rel="stylesheet" type="text/css" href="../style/padding.css">
+    <link rel="stylesheet" type="text/css" href="../style/fontSize.css">
 
 
 </head>

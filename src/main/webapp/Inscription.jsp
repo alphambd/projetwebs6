@@ -71,21 +71,21 @@
                         </div>
                     </div>
                 </div>
-                <%--                <label for="groupe" class="label">Groupe</label>--%>
+                                <label for="groupe" class="label">Groupe</label>
 
-                <%--                <input type="radio" id="choix-liste-groupes" name="groupe" value="existant" checked--%>
-                <%--                       onchange="toggleGroupe()">--%>
-                <%--                <label for="choix-liste-groupes">Groupes existants </label>--%>
-                <%--                <select id="liste-groupes">--%>
-                <%--                    <c:forEach var="g" items="${ listeGroupes }">--%>
-                <%--                        <option value="${ g.nom }">${ g.nom }</option>--%>
-                <%--                    </c:forEach>--%>
-                <%--                </select><br>--%>
+                                <input type="radio" id="choix-liste-groupes" name="groupe" value="existant" checked
+                                       onchange="toggleGroupe()">
+                                <label for="choix-liste-groupes">Groupes existants </label>
+                                <select id="liste-groupes">
+                                    <c:forEach var="g" items="${ listeGroupes }">
+                                        <option value="${ g.nom }">${ g.nom }</option>
+                                    </c:forEach>
+                                </select><br>
 
-                <%--                <input type="radio" id="choix-new-groupe" name="groupe" value="nouveau" onchange="toggleGroupe()">--%>
-                <%--                <label for="choix-new-groupe">Créer un nouveau groupe </label>--%>
+                                <input type="radio" id="choix-new-groupe" name="groupe" value="nouveau" onchange="toggleGroupe()">
+                                <label for="choix-new-groupe">Créer un nouveau groupe </label>
 
-                <%--                <input type="text" id="new-groupe" name="groupe" style="display: none;">--%>
+                                <input type="text" id="new-groupe" name="groupe" style="display: none;">
 
             </div>
         </div>

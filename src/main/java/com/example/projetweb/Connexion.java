@@ -31,8 +31,8 @@ public class Connexion extends HttpServlet {
 		// récupération champs formulaire
 		String email = request.getParameter("email");
 		String mdp = request.getParameter("mdp");
-
-		HttpSession session = request.getSession();
+System.out.println(email + "  " + mdp );
+				HttpSession session = request.getSession();
 		String errMessage;
 
 		// authentification

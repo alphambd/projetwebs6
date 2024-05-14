@@ -1,7 +1,12 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
          pageEncoding="UTF-8" %>
+    
 <%@ page import="com.example.projetweb.Utilisateur" %>
 <%@ include file="Base.jsp" %>
+<% 
+	request.setAttribute("titre", "Accueil");
+	boolean erreur = (request.getAttribute("erreur") != null) ? (boolean) request.getAttribute("erreur") : false;
+%>
 
 <%
     Utilisateur u = (Utilisateur) session.getAttribute("utilisateur");

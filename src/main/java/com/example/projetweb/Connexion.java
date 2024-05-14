@@ -36,7 +36,7 @@ public class Connexion extends HttpServlet {
 		String errMessage;
 
 		// authentification
-		int idu = ParamBD.authentifier(email, mdp);
+		int idu = UtilitaireBD.authentifier(email, mdp);
 		if(idu == -1) {
 			errMessage = "Cet utilisateur n'est pas reconnu, veillez vous inscrire d'abord !";
 			request.setAttribute("erreur", true);
@@ -44,8 +44,8 @@ public class Connexion extends HttpServlet {
 			request.getRequestDispatcher("Connexion.jsp").forward(request, response);
 		} else {
 			Utilisateur u = new Utilisateur (email, mdp);
-			u.setPrenom(ParamBD.getPrenomByEmail(email));
-			session.setAttribute("listeGroupes", ParamBD.listeGroupes);
+			u.setPrenom(UtilitaireBD.getPrenomByEmail(email));
+			session.setAttribute("listeGroupes", UtilitaireBD.listeGroupes);
 			session.setAttribute("utilisateur", u);
 
 			response.sendRedirect(request.getContextPath() + "/Accueil");

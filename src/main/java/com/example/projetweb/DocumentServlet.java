@@ -15,23 +15,23 @@ import java.io.IOException;
 @WebServlet("/Document")
 public class DocumentServlet extends HttpServlet {
 	private static final long serialVersionUID = 1L;
-	String textEntered = "Début...";
 	
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		request.setAttribute("contextPath", request.getContextPath());
 		HttpSession session = request.getSession();
+		String idStr = request.getParameter("docId"); // on récupère l'id du document
 		Utilisateur u = (Utilisateur) session.getAttribute("utilisateur");
 		
-		if (u != null) {
-			String idStr = request.getParameter("docId");	 	
-			int index = idStr.indexOf("-"); 
-			idStr = (index != -1) ? idStr.substring(0, index) : idStr;
-			int id = Integer.parseInt(idStr); System.out.println("Doc idiiiiiiii : "+id);
-			
-			//request.setAttribute("erreur", false);
-			session.setAttribute("docId", id);
-			session.setAttribute("docText", ParamBD.getTextDocument(id));
-			request.getRequestDispatcher("/WEB-INF/Document.jsp").forward(request, response);
+		if(u != null) {
+			if (idStr != null) {
+				// gérer le fait que docId puisse contenir -websocket, à cause de l'url ...
+				int index = idStr.indexOf("-");
+				idStr = (index != -1) ? idStr.substring(0, index) : idStr;
+				int id = Integer.parseInt(idStr); 
+				
+				session.setAttribute("docId", id);
+				session.setAttribute("docText", UtilitaireBD.getTextDocument(id)); // on envoie le texte de la BD
+				request.getRequestDispatcher("/WEB-INF/Document.jsp").forward(request, response);
+			}
 		}
 		else {
 			response.sendRedirect(request.getContextPath() + "/Accueil");
@@ -41,16 +41,18 @@ public class DocumentServlet extends HttpServlet {
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		HttpSession session = request.getSession();
 		Utilisateur u = (Utilisateur) session.getAttribute("utilisateur");
+		
 		String typingText = request.getParameter("typingText");
 		int id = session.getAttribute("docId") != null ? (int) session.getAttribute("docId") : 0;
 		
-		if( u != null) {
+		if(u != null) {
 			if(id > 0) {
-				ParamBD.modifierDocument(id, typingText);
+				// on envoie le nouveau texte à la base de données
+				UtilitaireBD.modifierDocument(id, typingText); 
 				
 				request.getSession().setAttribute("docText", typingText);
 				WebSocketDocument.notifyAllWatchers();
-				response.sendRedirect(request.getContextPath() + "/Document"); 
+				request.getRequestDispatcher("/WEB-INF/Document.jsp").forward(request, response);
 			}
 		}
 		else {

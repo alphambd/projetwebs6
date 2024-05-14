@@ -15,7 +15,7 @@ public class AjouterDocument extends HttpServlet {
 	private static final long serialVersionUID = 1L;
     
 	public void init() {
-    	ParamBD.init(this.getServletContext());
+    	UtilitaireBD.init(this.getServletContext());
     }
     
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
@@ -50,17 +50,17 @@ public class AjouterDocument extends HttpServlet {
 				
 				request.setAttribute("erreur", true);
 				request.setAttribute("errMessage", errMessage);
-				session.setAttribute("listeDocs", ParamBD.listeDocuments);
+				session.setAttribute("listeDocs", UtilitaireBD.listeDocuments);
 				request.getRequestDispatcher("WEB-INF/AjouterTache.jsp").forward(request, response);
 			}
 			// Si tous les champs sont rempli
 			else {
-				groupeId = ParamBD.getUserGroupeId(u.getEmail(), u.getPassword());
+				groupeId = UtilitaireBD.getUserGroupeId(u.getEmail(), u.getPassword());
 				if(groupeId != -1) {
-					Document d = ParamBD.ajouterDocument(nom, groupeId); System.out.println(d);
+					Document d = UtilitaireBD.ajouterDocument(nom, groupeId); System.out.println(d);
 					if(d != null) {
-						ParamBD.chargerDocuments();
-						session.setAttribute("listeDocs", ParamBD.listeDocuments);
+						UtilitaireBD.chargerDocuments();
+						session.setAttribute("listeDocs", UtilitaireBD.listeDocuments);
 					}				
 				}
 			}

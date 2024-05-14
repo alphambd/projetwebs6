@@ -9,12 +9,12 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 
 public class Utilisateur {
+	private int id;
 	private String nom;
 	private String prenom;
 	private String email;
-	private String role;
 	private String password;
-	private int id;
+	
 	private int groupeId;
 	private String groupe;
 	
@@ -56,15 +56,7 @@ public class Utilisateur {
 	public void setEmail(String e) {
 		this.email = e;
 	}
-
-	public String getRole() {
-		return role;
-	}
-
-	public void setRole(String r) {
-		this.role = r;
-	}
-
+	
 	public int getId() {
 		return id;
 	}

@@ -18,11 +18,11 @@ public class ListeDocuments extends HttpServlet {
 	private static final long serialVersionUID = 1L;
 	
 	public void init() {
-    	ParamBD.init(this.getServletContext());
+    	UtilitaireBD.init(this.getServletContext());
     	
     	// On charge les documents
     	try {
-			ParamBD.chargerDocuments();
+			UtilitaireBD.chargerDocuments();
 		} catch (IOException e) {
 			e.printStackTrace();
 		}
@@ -32,7 +32,7 @@ public class ListeDocuments extends HttpServlet {
 		HttpSession session = request.getSession();
 		Utilisateur u = (Utilisateur) session.getAttribute("utilisateur");
 		if(u != null) {
-			session.setAttribute("listeDocs", ParamBD.listeDocuments);
+			session.setAttribute("listeDocs", UtilitaireBD.listeDocuments);
 			RequestDispatcher rd = request.getRequestDispatcher("WEB-INF/ListeDocuments.jsp");
 			rd.forward(request, response);
 		}

@@ -15,11 +15,11 @@ public class Accueil extends HttpServlet {
 	private static final long serialVersionUID = 1L;
 	
 	public void init() {
-    	ParamBD.init(this.getServletContext());
+    	UtilitaireBD.init(this.getServletContext());
     	
     	// On charge les groupes
     	try {
-			ParamBD.chargerGroupes();
+			UtilitaireBD.chargerGroupes();
 		} catch (IOException e) {
 			e.printStackTrace();
 		}
@@ -28,7 +28,7 @@ public class Accueil extends HttpServlet {
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		request.setAttribute("contextPath", request.getContextPath());
 		HttpSession session = request.getSession();
-		session.setAttribute("listeGroupes", ParamBD.listeGroupes);
+		session.setAttribute("listeGroupes", UtilitaireBD.listeGroupes);
 		Utilisateur u = (Utilisateur) session.getAttribute("utilisateur");
 		
 		if (u == null) {
@@ -49,7 +49,7 @@ public class Accueil extends HttpServlet {
 		String errMessage;
 		
 		// authentification 
-		int idu = ParamBD.authentifier(email, mdp); 
+		int idu = UtilitaireBD.authentifier(email, mdp); 
 		if(idu == -1) { 
 			errMessage = "Cet utilisateur n'est pas reconnu, veillez vous inscrire d'abord !"; // ? mettre le lien d'insc.
 			request.setAttribute("erreur", true);
@@ -58,9 +58,9 @@ public class Accueil extends HttpServlet {
 		}
 		else { 
 			Utilisateur u = new Utilisateur (email, mdp);
-			u.setPrenom(ParamBD.getPrenomByEmail(email));
+			u.setPrenom(UtilitaireBD.getPrenomByEmail(email));
 			
-			session.setAttribute("listeGroupes", ParamBD.listeGroupes);
+			session.setAttribute("listeGroupes", UtilitaireBD.listeGroupes);
 			session.setAttribute("utilisateur", u);
 			response.sendRedirect(request.getContextPath() + "/ListeDocuments");
 		}

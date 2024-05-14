@@ -46,7 +46,7 @@ public class WebSocketDocument extends HttpServlet {
 	public static void notifyAllWatchers() {
 		for(Session session : connexions) {
 			try {
-				session.getBasicRemote().sendText("Changement détecté"); System.out.println("Changement détécté !");
+				session.getBasicRemote().sendText("Changement détecté");
 			} catch(Exception e) {
 				connexions.remove(session);
 			}

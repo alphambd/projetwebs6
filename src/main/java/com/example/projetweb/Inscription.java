@@ -15,11 +15,11 @@ public class Inscription extends HttpServlet {
 	private static final long serialVersionUID = 1L;
 	
 	public void init() {
-    	ParamBD.init(this.getServletContext());
+    	UtilitaireBD.init(this.getServletContext());
     	
     	// On charge les groupes
     	try {
-			ParamBD.chargerGroupes();
+			UtilitaireBD.chargerGroupes();
 		} catch (IOException e) {
 			e.printStackTrace();
 		}
@@ -33,7 +33,7 @@ public class Inscription extends HttpServlet {
 		// s'il ne s'est pas inscrit, on le rédirige vers l'inscription
 		if (u == null) {
 			request.setAttribute("erreur", false);
-			session.setAttribute("listeGroupes", ParamBD.listeGroupes);
+			session.setAttribute("listeGroupes", UtilitaireBD.listeGroupes);
 			request.getRequestDispatcher("WEB-INF/Inscription.jsp").forward(request, response);
 		}
 		// s'il est déjà inscrit ? rediriger vers Accueil
@@ -55,31 +55,31 @@ public class Inscription extends HttpServlet {
 		String errMessage;
 		
 		// authentification 
-		int groupeId = ParamBD.ajouterGroupe(groupe);
+		int groupeId = UtilitaireBD.ajouterGroupe(groupe);
 		Utilisateur u = null;
 		
 		// Si le groupe n'existe pas, on le créé
 		if(groupeId != -1) {
-			u = ParamBD.ajouterUtilisateur(nom, prenom, email, mdp, groupeId);
+			u = UtilitaireBD.ajouterUtilisateur(nom, prenom, email, mdp, groupeId);
 			if(u == null) {			
 				request.setAttribute("erreur", true); 
-				request.setAttribute("errMessage", ParamBD.errMessage);
-				session.setAttribute("listeGroupes", ParamBD.listeGroupes);
+				request.setAttribute("errMessage", UtilitaireBD.errMessage);
+				session.setAttribute("listeGroupes", UtilitaireBD.listeGroupes);
 				request.getRequestDispatcher("WEB-INF/Inscription.jsp").forward(request, response);
 			}
 			else {
-				ParamBD.chargerGroupes();
+				UtilitaireBD.chargerGroupes();
 			}
 		}	
 		// Si le groupe existe déjà, on récupère son id
-		else if(ParamBD.groupeExists(groupe)) {
-			u = ParamBD.ajouterUtilisateur(nom, prenom, email, mdp, ParamBD.getGroupeId(groupe));
+		else if(UtilitaireBD.groupeExists(groupe)) {
+			u = UtilitaireBD.ajouterUtilisateur(nom, prenom, email, mdp, UtilitaireBD.getGroupeId(groupe));
 		}
 		
 		// Si l'utilisateur existe, on l'ajoute à la session
 		if(u != null) {
 			session.setAttribute("erreur", false);
-			session.setAttribute("listeGroupes", ParamBD.listeGroupes);
+			session.setAttribute("listeGroupes", UtilitaireBD.listeGroupes);
 			session.setAttribute("utilisateur", u); 
 			response.sendRedirect(request.getContextPath() + "/ListeDocuments");
 		}

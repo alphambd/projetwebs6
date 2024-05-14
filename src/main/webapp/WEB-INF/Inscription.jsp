@@ -112,11 +112,13 @@
   </div>
   
   <script>
+  		// afficher l'input, si on choisit de créer un nouveau groupe
         function toggleGroupe() {
             var newGroupe = document.getElementById('new-groupe');
             newGroupe.style.display = (document.getElementById('choix-new-groupe').checked) ? 'block' : 'none';
         }
-
+		
+  		// valider le groupe choisi par l'utilisateur
         function validerGroupe() {
             var groupe;
             var select = document.getElementById('liste-groupes');

@@ -54,7 +54,7 @@
   				<%-- URL de suppression --%>
   				<td>
   					<c:url var = "supUrl" value="/SupprimerDocument">
-  						<c:param name="" value=""/>
+  						<c:param name="docId" value="${d.id}"/>
   					</c:url>
   					<a href="${supUrl}">supprimer</a>
   				</td>

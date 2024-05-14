@@ -5,6 +5,10 @@
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %> 
 <%
 	Utilisateur u = (Utilisateur) session.getAttribute("utilisateur");
+	String docText = (String) session.getAttribute("docText");
+	if (docText == null) {
+	    docText = ""; // Par défaut, définissez une chaîne vide si docText est nul
+	}
 %>
 <!DOCTYPE html>
 <html>
@@ -149,87 +153,149 @@
         </div>
       </div>
 		
+      <%-- 
       <textarea id="text-input" class="typing-area" rows="10" cols="100">${ sessionScope.docText }</textarea>
+      <div id="text-input" class="typing-area" contenteditable="true">${ sessionScope.docText }</div>
+      --%>
+      
+      <div id="text-input" class="typing-area" contenteditable="true"><%= docText %></div>
+      
     </div>
     
     
-    <textarea id="myTextarea">Debut texte ...</textarea>
-    
     <!--Script -->
-    <script src="js/document.js"></script>
+    <script src="js/format.js"></script>
   	
-	<script>   
-		
-	const typingArea = document.querySelector(".typing-area");
-	let isUserTyping = false;
-	
-	async function sendText() {
-	    let typingText = typingArea.value;
-	    console.log("Text : "+typingText);
-	    try {
-	        isUserTyping = true;
-	        const resp = await fetch(document.location.href, {
-	            method: "POST",
-	            headers: {
-	                "Content-Type": "application/x-www-form-urlencoded"
-	            },
-	            body: "typingText=" + typingText
-	        });
-	    } catch (error) {
-	        console.error("Error:", error);
-	    } finally {
-	        isUserTyping = false;
-	    }
-	}
-	//typingArea.addEventListener("keyup", sendText);
-	typingArea.addEventListener("input", sendText);
-	
-	async function updateText() {
-	    const resp = await fetch(document.location.href)
-	    const content = await resp.text();
-	    
-	    const parser = new DOMParser();
-	    const doc = parser.parseFromString(content, 'text/html');
-	    const newTextAreaValue = doc.querySelector('.typing-area').value;
-	    	
-	    // Vérifiez si l'utilisateur est en train de saisir du texte
-	    if (!isUserTyping) {
-	        typingArea.value = newTextAreaValue;
-	    }
-	}
-	
-	function connectToWebsocket(){
-		/* Avec l'url de (document.location.href.replace(/^http(.*)/, "ws$1-websocket")), 
-		   quand quand on ajoute un paramètre à la requête, cela perture la communication,
-		   donc on va ignorer les paramètres
-		*/		
-		
-		// Construction de l'URL de base WebSocket
-		const baseUrl = document.location.href.replace(/^http(.*)/, "ws$1");
-		
-		// Suppression des paramètres d'URL de l'URL de base
-		const urlWithoutParams = baseUrl.split("?")[0];
-		
-		// Connexion WebSocket
-		const ws = new WebSocket(urlWithoutParams + "-websocket");
+	<script>
+        const textInput = document.getElementById("text-input");
+        let isUserTyping = false;
 
-		ws.onopen = function(event){
-			document.querySelector('.typing-area').classList.add('connected');
-		};
-		
-		ws.onclose = function(event){
-			document.querySelector('.typing-area').classList.remove('connected');
-		};
-		
-		ws.onerror = function(event){
-			document.querySelector('.typing-area').classList.remove('connected');
-		};
-		
-		ws.onmessage = function(event){
-			updateText();
-		}
-	}
-	connectToWebsocket();    
+        function getCaretPosition(element) {
+            let caretOffset = 0;
+            const doc = element.ownerDocument || element.document;
+            const win = doc.defaultView || doc.parentWindow;
+            const sel = win.getSelection();
+            if (sel.rangeCount > 0) {
+                const range = sel.getRangeAt(0);
+                const preCaretRange = range.cloneRange();
+                preCaretRange.selectNodeContents(element);
+                preCaretRange.setEnd(range.endContainer, range.endOffset);
+                caretOffset = preCaretRange.toString().length;
+            }
+            return caretOffset;
+        }
 
+        function setCaretPosition(element, offset) {
+            const doc = element.ownerDocument || element.document;
+            const win = doc.defaultView || doc.parentWindow;
+            const range = doc.createRange();
+            const sel = win.getSelection();
+            let charIndex = 0, nodeStack = [element], node, foundStart = false, stop = false;
+
+            while (!stop && (node = nodeStack.pop())) {
+                if (node.nodeType === 3) {
+                    const nextCharIndex = charIndex + node.length;
+                    if (!foundStart && offset >= charIndex && offset <= nextCharIndex) {
+                        range.setStart(node, offset - charIndex);
+                        range.setEnd(node, offset - charIndex);
+                        stop = true;
+                    }
+                    charIndex = nextCharIndex;
+                } else {
+                    let i = node.childNodes.length;
+                    while (i--) {
+                        nodeStack.push(node.childNodes[i]);
+                    }
+                }
+            }
+
+            sel.removeAllRanges();
+            sel.addRange(range);
+        }
+
+        textInput.addEventListener("keydown", function(event) {
+            if (event.key === "Enter") {
+                event.preventDefault(); // Empêche le comportement par défaut (insertion de `<br>`)
+                insertLineBreak();
+            }
+        });
+
+        function insertLineBreak() {
+            const selection = window.getSelection();
+            if (!selection.rangeCount) return;
+
+            const range = selection.getRangeAt(0);
+            const br = document.createElement("br");
+            range.deleteContents();
+            range.insertNode(br);
+            range.setStartAfter(br);
+            range.setEndAfter(br);
+            selection.removeAllRanges();
+            selection.addRange(range);
+        }
+
+        async function sendText() {
+            const typingText = textInput.innerHTML; // Utiliser innerHTML pour conserver la mise en forme
+            const caretPosition = getCaretPosition(textInput);
+            try {
+                isUserTyping = true;
+                const resp = await fetch(document.location.href, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/x-www-form-urlencoded"
+                    },
+                    body: "typingText=" + encodeURIComponent(typingText)
+                });
+            } catch (error) {
+                console.error("Error:", error);
+            } finally {
+                setCaretPosition(textInput, caretPosition);
+                isUserTyping = false;
+            }
+        }
+
+        textInput.addEventListener("input", sendText);
+
+        async function updateText() {
+            const resp = await fetch(document.location.href);
+            const content = await resp.text();
+
+            const parser = new DOMParser();
+            const doc = parser.parseFromString(content, 'text/html');
+            const newTextAreaValue = doc.querySelector('.typing-area').innerHTML; // Utiliser innerHTML ici
+
+            if (!isUserTyping) {
+                const caretPosition = getCaretPosition(textInput);
+                textInput.innerHTML = newTextAreaValue;
+                setCaretPosition(textInput, caretPosition);
+            }
+        }
+
+        function connectToWebsocket() {
+            const baseUrl = document.location.href.replace(/^http(.*)/, "ws$1");
+            const urlWithoutParams = baseUrl.split("?")[0];
+            const ws = new WebSocket(urlWithoutParams + "-websocket");
+
+            ws.onopen = function(event) {
+                textInput.classList.add('connected');
+            };
+            
+            ws.onclose = function(event) {
+                textInput.classList.remove('connected');
+            };
+            
+            ws.onerror = function(event) {
+                textInput.classList.remove('connected');
+            };
+            
+            ws.onmessage = function(event) {
+                updateText();
+            }
+        }
+        connectToWebsocket();
+    </script>
+    
+    
+ 
 
 <%@ include file="footer.html" %>  	

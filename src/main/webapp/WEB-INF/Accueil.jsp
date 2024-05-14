@@ -4,7 +4,6 @@
     pageEncoding="UTF-8"%>
 <% 
 	request.setAttribute("titre", "Accueil");
-	//boolean erreur = (boolean) request.getAttribute("erreur");
 	boolean erreur = (request.getAttribute("erreur") != null) ? (boolean) request.getAttribute("erreur") : false;
 %>    
 

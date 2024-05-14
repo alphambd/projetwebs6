@@ -15,7 +15,7 @@ public class AjouterGroupe extends HttpServlet {
 	private static final long serialVersionUID = 1L;
     
 	public void init() {
-    	ParamBD.init(this.getServletContext());
+    	UtilitaireBD.init(this.getServletContext());
     }
     
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
@@ -25,7 +25,7 @@ public class AjouterGroupe extends HttpServlet {
 		if(u != null) {
 			request.setAttribute("erreur", false);
 			
-			request.getRequestDispatcher("WEB-INF/AjouterDocument.jsp").forward(request, response);
+			request.getRequestDispatcher("WEB-INF/ListeGroupes.jsp").forward(request, response);
 		}
 		else {
 			response.sendRedirect("Accueil");
@@ -49,11 +49,10 @@ public class AjouterGroupe extends HttpServlet {
 				
 				request.setAttribute("erreur", true);
 				request.setAttribute("errMessage", errMessage);
-				request.getRequestDispatcher("WEB-INF/AjouterTache.jsp").forward(request, response);
+				request.getRequestDispatcher("WEB-INF/ListeGroupes.jsp").forward(request, response);
 			}
 			// Si tous les champs sont rempli
 			else { 
-				ArrayList<Document> l = (ArrayList<Document>) session.getAttribute("listeDocs");
 				// ...
 				response.sendRedirect("ListeDocuments");
 			}

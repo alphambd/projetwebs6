@@ -22,8 +22,9 @@
 	  </div>
 	  <div class="navbar-menu">
 	    <div class="navbar-start">
-		  <a class="navbar-item" href="ListeDocuments">liste</a>
-		  <a class="navbar-item" href="AjouterDocument">ajouter</a>
+		  <a class="navbar-item" href="ListeDocuments">Documents</a>
+		  <a class="navbar-item" href="AjouterDocument">Ajouter Document</a>
+		  <a class="navbar-item" href="">Groupes</a>
 		</div>
 		<div class="navbar-end">
 <%		

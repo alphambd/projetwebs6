@@ -15,7 +15,7 @@ import java.util.Date;
 
 import jakarta.servlet.ServletContext;
 
-public class ParamBD {
+public class UtilitaireBD {
 	protected static String bdUrl;
 	protected static String bdLogin;
 	protected static String bdPassword;
@@ -473,178 +473,48 @@ public class ParamBD {
 		System.out.println(res);
 	}
 	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	// Renvoie l'ID associée au Groupe d'utilisateur qui à été créé. 
-	public void creerGroupeUsers(int idPrincipalUser, int PincipalUserGroupNumber, int[] idsSecondaryUsers) {
-		try(Connection connexion = connecterBDD()){
-			String sql = "INSERT INTO UserGroup "
-					+ "VALUES (NULL, ?, ?, ?)"
-					+";";
-			try(PreparedStatement ps = connexion.prepareStatement(sql)){
-				for(int id : idsSecondaryUsers){
-					ps.setInt(0, idPrincipalUser);
-					ps.setInt(1, PincipalUserGroupNumber);
-					ps.setInt(2, id);
-					ps.executeUpdate();
+	public static void supprimerDocument(int id) {
+		int i = -1;
+		try {
+			Connection c = connecterBDD();
+		
+			String sql = "DELETE FROM Documents "
+					+ "WHERE id = ? ;";
+			
+			PreparedStatement pst = c.prepareStatement(sql);
+			pst.setInt(1, id);
+			
+			i = pst.executeUpdate();
+			
+			// supprimer la tache de listeTaches
+			if(i == 0) {
+				// récupérer la tâche
+				Document doc = null;
+				for(Document d : listeDocuments) {
+					if(d.getId() == id) {
+						doc = d;
+						i = id;
+					}
 				}
-				ps.close();
-			} catch(SQLException e) {
-				System.out.println("Err lors de la préparation du statement dans creerGroupeUsers : " + e.getMessage());
+				// effectuer la suppression
+				if(doc != null) {
+					listeDocuments.remove(doc);
+					//listeDocuments.removeIf(d -> d.getId() == id);
+				}
 			}
-			connexion.close();
-		}catch(SQLException e) {
-			System.out.println("Erreur lors de la connection à la BDD depuis creerGroupeUsers : " + e.getMessage());
+			pst.close();
+			c.close();
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+		
+		if(i != -1) {
+			System.out.println("Document supprimé avec succès");
+		}
+		else {
+			System.out.println("Echèc de surpression du document");
 		}
 	}
-	
-	
-	public int getUserID(String nom, String prenom, String mdp) {
-		try(Connection connexion = connecterBDD()){
-			String sql = "SELECT ID FROM Users "
-					+ "WHERE Nom = ? AND Prenom = ? AND Mdp = ?;";
-			try(PreparedStatement ps = connexion.prepareStatement(sql)){
-				ps.setString(1, nom);
-				ps.setString(2, prenom);
-				ps.setString(3, mdp);
-				try(ResultSet rs = ps.executeQuery()){
-					if(rs.next()) {
-						return rs.getInt("ID");
-					}
-					rs.close();
-				}
-				ps.close();
-			}catch(SQLException e) {
-				System.out.println("Err préparation du statement dans getUserID : " + e.getMessage());
-				return -1;
-			}
-			connexion.close();
-		}catch(SQLException e) {
-			System.out.println("Err connection BDD dans getUserID : " + e.getMessage());
-			return -1;
-		}
-		return -1;
-	}
-	
-	
-	
-	
-	public void creerDocument(int UserID, int UserGroupNumber) {
-		try(Connection connexion = connecterBDD()){
-			int idMessage = -1;
-			int idListMessage = -1;
-			int idChat = -1;
-			int idText = -1;
-			
-			// Création Message
-			String sql = "INSERT INTO Message VALUES (NULL, NULL, ?);";
-			try(PreparedStatement ps = connexion.prepareStatement(sql)){
-				// Insertion et ajout des valeurs
-				ps.setInt(0, UserID);
-				ps.executeUpdate();
-				// Récupération de l'ID
-				try(ResultSet rs = ps.executeQuery("SELECT LAST_INSERT_ID()")){
-					if(rs.next()) {
-						idMessage = rs.getInt(1);
-					}
-					rs.close();
-				}
-				ps.close();
-			}catch(SQLException e) {
-				System.out.println("Err préparation du statement dans creerDocument : " + e.getMessage());
-			}
-			
-			// Création listMessage
-			sql = "INSERT INTO ListMesage VALUES (NULL, ?);";
-			try(PreparedStatement ps = connexion.prepareStatement(sql)){
-				// Insertion et ajout des valeurs
-				ps.setInt(0, idMessage);
-				ps.executeUpdate();
-				// Récupération de l'ID
-				try(ResultSet rs = ps.executeQuery("SELECT LAST_INSERT_ID()")){
-					if(rs.next()) {
-						idListMessage = rs.getInt(1);
-					}
-					rs.close();
-				}
-				ps.close();
-			}catch(SQLException e) {
-				System.out.println("Err préparation du statement dans creerDocument : " + e.getMessage());
-			}
-			
-			// Création Chat
-			sql = "INSERT INTO Chat VALUES (NULL, ?);";
-			try(PreparedStatement ps = connexion.prepareStatement(sql)){
-				// Insertion et ajout de valeurs
-				ps.setInt(0, idListMessage);
-				ps.executeUpdate();
-				// Récupération de l'ID
-				try(ResultSet rs = ps.executeQuery("SELECT LAST_INSERT_ID()")){
-					if(rs.next()) {
-						idChat = rs.getInt(1);
-					}
-					rs.close();
-				}
-				ps.close();
-			}catch(SQLException e) {
-				System.out.println("Err préparation statement dans creerDocument : " + e.getMessage());
-			}
-			
-			// Création du textID
-			sql = "INSERT INTO Text VALUES (NULL, NULL)";
-			Statement st = connexion.createStatement();
-			st.executeUpdate(sql);
-			try(ResultSet rs = st.executeQuery("SELECT LAST_INSERT_ID()")){
-				if(rs.next()) {
-					idText = rs.getInt(1);
-				}
-				rs.close();
-			}
-			st.close();
-			
-
-			// Création du document
-			sql = "INSERT INTO Document VALUES "
-					+ "(NULL, ?, ?, ?, ?)";
-			try(PreparedStatement ps = connexion.prepareStatement(sql)){
-				// Insertion des valeurs
-				ps.setInt(0, UserID);
-				ps.setInt(1, UserGroupNumber);
-				ps.setInt(2, idChat);
-				ps.setInt(3, idText);
-				ps.executeUpdate();
-				ps.close();
-			}catch(SQLException e) {
-				System.out.println("Err préparation statement creerDocument : " + e.getMessage());
-			}
-
-			connexion.close();
-		}catch(SQLException e) {
-			System.out.println("Err connection BDD dans creerDocument : " + e.getMessage());
-		}
-	}
-
 }
 
 
